@@ -86,19 +86,14 @@
     .home-team .home-person-role { color: var(--teal-text); }
     @media (min-width: 641px) {
       .home-team .home-person { --photo: clamp(300px, 29vw, 420px); padding: 0; gap: 0; overflow: hidden; }
-      .home-team .home-person-img { display: block; width: 100%; max-width: none; height: var(--photo); object-fit: cover; object-position: top; }
+      /* +3 px: zdjecie Patryka ma fioletowa kolumne pikseli na prawej krawedzi; karta ja przycina */
+      .home-team .home-person-img { display: block; width: calc(100% + 3px); max-width: none; height: var(--photo); object-fit: cover; object-position: top; }
       .home-team .home-person::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--photo) - 90px); height: 90px; background: linear-gradient(180deg, transparent, rgba(11,61,112,.55)); pointer-events: none; }
       .home-team .home-person-body { padding: 26px 30px 30px; gap: 12px; }
       .home-team .home-person-body h3 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 700; }
       .home-team .home-person-role { position: absolute; z-index: 1; left: 22px; top: calc(var(--photo) - 34px); display: flex; align-items: center; gap: 9px; font-size: 11px; color: var(--white) !important; }
       .home-team .home-person-role::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--teal-2); }
       .home-team .home-person .small { font-size: 15px; color: var(--text-2); line-height: 1.65; }
-      /* jedna osoba w sekcji: zdjecie z lewej, tekst z prawej */
-      .home-team .home-person-solo { --photo-w: clamp(260px, 36%, 380px); flex-direction: row; max-width: 980px; }
-      .home-team .home-person-solo .home-person-img { width: var(--photo-w); flex: none; height: auto; min-height: var(--photo); }
-      .home-team .home-person-solo::after { top: auto; bottom: 0; right: auto; width: var(--photo-w); }
-      .home-team .home-person-solo .home-person-role { top: auto; bottom: 22px; }
-      .home-team .home-person-solo .home-person-body { align-self: center; padding: 34px 40px; }
     }
     @media (max-width: 640px) {
       .home-team .home-person { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
@@ -743,11 +738,11 @@
         <p class="eyebrow">Zespół</p>
         <h2 id="zespol-h">Kto prowadzi Fluinty.</h2>
         <div class="accent-bar"></div>
-        <p class="lead">Sprzedajemy to, co sami budujemy i utrzymujemy.</p>
+        <p class="lead">Fluinty prowadzimy we dwóch. Sprzedajemy to, co sami budujemy i utrzymujemy.</p>
       </div>
 
-      <div class="grid sr-grid">
-        <div class="card sr home-person home-person-solo">
+      <div class="grid grid-2 sr-grid">
+        <div class="card sr home-person">
           <img class="home-person-img" src="{{ROOT}}assets/zespol/adam-nelip.jpg" alt="Adam Nelip" width="120" height="120">
           <div class="stack-s home-person-body">
             <h3><a href="{{ROOT}}zespol/adam-nelip/">Adam Nelip</a></h3>
@@ -760,6 +755,21 @@
               <li class="chip">McKinsey &amp; Company</li>
               <li class="chip">PSPO I</li>
               <li class="chip">SAFe 5</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card sr home-person">
+          <img class="home-person-img" src="{{ROOT}}assets/zespol/patryk-bielecki.jpg" alt="Patryk Bielecki" width="120" height="120">
+          <div class="stack-s home-person-body">
+            <h3><a href="{{ROOT}}zespol/patryk-bielecki/">Patryk Bielecki</a></h3>
+            <p class="label home-person-role">Współzałożyciel</p>
+            <p class="small">Na co dzień pracuje jako Senior Product Manager w Semrush. Buduje tam produkt, który mierzy, jak widoczne są marki w ChatGPT, Gemini i Perplexity. Wcześniej przez pięć lat zajmował się produktem w Sztokholmie, a jeszcze wcześniej pracował w Brainhubie i w SAP Hybris.</p>
+            <ul class="chips">
+              <li class="chip">Semrush</li>
+              <li class="chip">AI Search</li>
+              <li class="chip">Collegial</li>
+              <li class="chip">SAP Hybris</li>
             </ul>
           </div>
         </div>

@@ -10,7 +10,7 @@ const BANNED = [/Sistrade/i, /LUXE/, /Tax-Libris/i, /440 tys/i, /7\s*900/, /24\s
 
 // Osoby, ktore moga wystepowac na stronie: karty w sekcji zespolu, autorzy wpisow, podstrony w zespol/
 // i zdjecia w assets/zespol/. Zanim ktos nowy pojawi sie na stronie, dopisujemy go tutaj.
-const OSOBY = ['Adam Nelip']
+const OSOBY = ['Adam Nelip', 'Patryk Bielecki']
 const slug = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 const SLUGI = OSOBY.map(slug)
 
