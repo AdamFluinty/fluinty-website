@@ -38,7 +38,7 @@
   <meta property="og:url" content="https://fluinty.pl/blog/zamowienia-z-maili-do-erp/">
   <meta property="og:title" content="Jak zamówienia z maili trafiają do ERP, który nie ma API. Przykład Eticodu | Fluinty">
   <meta property="og:description" content="Automat prowadzi zamówienia dwoma torami, sprawdza komplet danych i wpisuje je do systemu, który nie ma API. Opisujemy wdrożenie, w którym od startu nie było ani jednego błędnego wpisu.">
-  <meta property="og:image" content="https://fluinty.pl/assets/og-cover.png">
+  <meta property="og:image" content="https://fluinty.pl/assets/og/blog-zamowienia-z-maili-do-erp.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <!-- favicon.ico ma 5 KB (16/32/48 px); assets/favicon.png to ten sam znak, ale 512x581 px i 200 KB -->
@@ -187,6 +187,12 @@
             Do ERP automat wpisuje zamówienie na samym końcu. Wszystko, czego nie jest pewien, zatrzymuje wcześniej.
           </blockquote>
           <p class="body-2">Tylko wtedy ktoś z zespołu musi coś zrobić. Uzupełnia brak w arkuszu, a wpisu w ERP w ogóle nie poprawia. Resztą zajmuje się automat.</p>
+
+          <aside class="art-cta" id="rozmowa" aria-label="Bezpłatna konsultacja">
+            <p class="art-cta-title">Opowiedzcie nam o jednym procesie.</p>
+            <p class="art-cta-text">Odezwiemy się w ciągu 24 godzin. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+            <a class="btn btn-primary" href="../../kontakt/">Umów bezpłatną konsultację</a>
+          </aside>
 
           <h2 id="erp-bez-api" style="font-size: clamp(23px, 2.4vw, 30px); margin-top: 14px;">ERP nie ma API, więc automat klika to, co klikałby człowiek</h2>
           <p class="body-2">ERP Eticodu nie ma API, więc nie da się do niego wysłać zamówienia jednym zapytaniem. Zamiast tego automat loguje się do systemu przez przeglądarkę i wpisuje zamówienie klik po kliku, dokładnie tak, jak robił to pracownik. Różnica polega na tym, że za każdym razem robi to tak samo i każdą operację zapisuje w logu.</p>

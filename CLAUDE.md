@@ -52,10 +52,19 @@ A new post is a page like any other:
 2. An entry in the page list in `build.mjs` (unique title and description).
 3. A card in `src/pages/blog.html` (newest first).
 4. A `<url>` entry in `sitemap.xml`.
-5. `node build.mjs && node check-site.mjs`, then commit and push.
+5. `node build.mjs && node og-blog.mjs && node check-site.mjs`, then commit and
+   push. `og-blog.mjs` renders the post's own link preview image
+   (`assets/og/blog-SLUG.png`, 1200x630: logo, BLOG label and the post's h1)
+   with a local Chrome or Edge. `node og-blog.mjs SLUG` redoes one post,
+   `node og-blog.mjs --wszystkie` redoes all of them after a design change.
+   Other pages keep `assets/og-cover.png`.
 
 Per post: one `<h1>`, logical h2/h3 hierarchy, internal links to the relevant
-case study or product page.
+case study or product page, and exactly one call to action inside the article
+(`<aside class="art-cta">`, see `src/KLASY.md`) with the same text as the navy
+section at the bottom, about a third of the way in, before an h2.
+`check-site.mjs` fails a post without its own preview image or without exactly
+one `art-cta`.
 
 ## Bridge to AgentAI (the business-ops repo)
 

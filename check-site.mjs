@@ -2,6 +2,7 @@
 // Uruchomienie: node check-site.mjs
 import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs'
 import { dirname, join, normalize, parse } from 'node:path'
+import { WPIS } from './og-blog.mjs'
 
 // Strony bierzemy z listy w build.mjs, zeby nowa strona albo wpis nie wypadly ze sprawdzania
 const PAGES = [...readFileSync('build.mjs', 'utf8').matchAll(/\bout:\s*'([^']+)'/g)].map((m) => m[1])
@@ -53,6 +54,18 @@ for (const page of PAGES) {
   }
   // alt przy obrazkach
   for (const m of html.matchAll(/<img(?![^>]*\balt=)[^>]*>/g)) note(page, `img bez alt: ${m[0].slice(0, 70)}`)
+
+  // obrazek podgladu linku (og:image): kazdy wpis na blogu ma wlasny, robi go node og-blog.mjs
+  const og = (html.match(/<meta property="og:image" content="https:\/\/fluinty\.pl\/([^"]+)"/) || [])[1]
+  if (!og) note(page, 'brak og:image')
+  else if (!existsSync(og)) note(page, `brak obrazka podgladu ${og}${WPIS.test(page) ? ' (wpis na blogu: node og-blog.mjs)' : ''}`)
+  else if (WPIS.test(page) && og === 'assets/og-cover.png') note(page, 'wpis na blogu ze wspolnym obrazkiem podgladu zamiast wlasnego')
+
+  // ramka z wezwaniem w tresci wpisu (.art-cta, src/KLASY.md): ten sam tekst co granatowa sekcja na dole wpisu
+  if (WPIS.test(page)) {
+    const ramki = (html.match(/class="art-cta"/g) || []).length
+    if (ramki !== 1) note(page, `${ramki} ramek z wezwaniem w tresci wpisu, ma byc jedna (class="art-cta", src/KLASY.md)`)
+  }
 
   // osoby: autor w danych strukturalnych, karty w sekcji zespolu, podpis "Imie Nazwisko · 5 min"
   const osoby = [

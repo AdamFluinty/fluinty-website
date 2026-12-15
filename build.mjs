@@ -3,6 +3,7 @@
 // Uruchomienie: node build.mjs        (dodaj --check, zeby tylko sprawdzic, nic nie zapisujac)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { WPIS, ogPlik } from './og-blog.mjs'
 
 const SRC = 'src'
 const CHECK = process.argv.includes('--check')
@@ -109,7 +110,10 @@ function build() {
     if (pageKind === 'case' && existsSync('css/case.css')) head = head.replace('</head>', '  <link rel="stylesheet" href="{{ROOT}}css/case.css">\n</head>')
     if (pageKind === 'case' && existsSync('js/case.js')) foot = foot.replace('</body>', '  <script src="{{ROOT}}js/case.js" defer></script>\n</body>')
     let html = head + parts.nav + '\n' + body.trimEnd() + '\n' + foot
+    // obrazek podgladu linku: kazdy wpis na blogu ma wlasny (robi go node og-blog.mjs), reszta stron wspolny
+    const ogImage = WPIS.test(page.out) ? ogPlik(page.out) : 'assets/og-cover.png'
     html = html
+      .replace(/\{\{OG_IMAGE\}\}/g, ogImage)
       .replace(/\{\{LANG\}\}/g, page.lang)
       .replace(/\{\{LOCALE\}\}/g, parts.locale)
       .replace(/\{\{TITLE\}\}/g, page.title)

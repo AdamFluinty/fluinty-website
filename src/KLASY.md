@@ -45,6 +45,8 @@ Tła idą zebrą: sąsiednie sekcje nie mogą mieć tego samego. Kolejność na 
 
 **Akcje:** `btn btn-primary`, `btn btn-ghost`, `btn-sm`, `link-more` (link z kreską i strzałką, strzałka jako inline SVG 14×14), `glow` (pulsująca poświata, tylko główne CTA).
 
+**Wezwanie w treści wpisu na blogu:** `art-cta`, granatowa ramka w kolumnie z treścią: `<aside class="art-cta" id="rozmowa" aria-label="Bezpłatna konsultacja">`, w środku `<p class="art-cta-title">`, `<p class="art-cta-text">` i `<a class="btn btn-primary">` (po angielsku `id="talk"`, `aria-label="Free consultation"`). Tekst jest ten sam co w granatowej sekcji na dole wpisu. Ramka stoi mniej więcej w jednej trzeciej wpisu, przed nagłówkiem h2 po sekcji z krokami albo z pierwszym konkretem, nigdy tuż przed częstymi pytaniami. Każdy wpis ma dokładnie jedną, pilnuje tego `check-site.mjs`.
+
 **Karty:** `card`, `card-hi` (wyróżniona), `card-dark` (na ciemnym), `badge` (pastylka nad kartą), `chips` + `chip` / `chip-hi` / `chip-mono`.
 
 **Liczby:** `metrics`, `metric`, `metric-num`, `metric-lab`, `metric-bordered` (kreska po lewej). Licznik doliczający: `<span class="metric-num" data-count-to="160" data-count-from="0">160</span>`.

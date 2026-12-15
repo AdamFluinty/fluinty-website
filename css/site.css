@@ -409,3 +409,11 @@ svg[hidden], [hidden] { display: none !important; }
 /* przycisk pauzy karuzeli pod kaflami, nie na nich */
 .marquee { padding-bottom: 42px; }
 .marquee-pause { top: auto; bottom: 0; transform: none; }
+
+/* --- wezwanie w srodku wpisu na blogu: ten sam tekst co granatowa sekcja na dole wpisu (src/KLASY.md) --- */
+.art-cta { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-block: 6px;
+  padding: clamp(20px, 3vw, 28px); border-radius: 16px; color: var(--on-dark); scroll-margin-top: 96px;
+  background: radial-gradient(420px 240px at 100% 120%, rgba(0,196,180,.3), transparent 70%), var(--navy); }
+.art-cta-title { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.15; letter-spacing: -.02em; color: var(--white); }
+.art-cta-text { margin: 0 0 6px; font-size: 16px; line-height: 1.55; color: var(--on-dark-2); }
+[data-post] .art-cta a.btn, [data-post] .art .art-cta a.btn { color: var(--navy); text-decoration: none; }
