@@ -57,7 +57,8 @@ A new post is a page like any other:
    (`assets/og/blog-SLUG.png`, 1200x630: logo, BLOG label and the post's h1)
    with a local Chrome or Edge. `node og-blog.mjs SLUG` redoes one post,
    `node og-blog.mjs --wszystkie` redoes all of them after a design change.
-   Other pages keep `assets/og-cover.png`.
+   Other pages share `assets/og-cover.png` (EN pages `assets/og-cover-en.png`);
+   `node og-blog.mjs --okladka` redoes both from the text in `OKLADKI`.
 
 Per post: one `<h1>`, logical h2/h3 hierarchy, internal links to the relevant
 case study or product page, and exactly one call to action inside the article

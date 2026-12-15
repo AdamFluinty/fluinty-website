@@ -3,6 +3,7 @@
 //   node og-blog.mjs                 robi obrazki wpisom, ktore ich jeszcze nie maja
 //   node og-blog.mjs --wszystkie     robi od nowa obrazki wszystkim wpisom (np. po zmianie wygladu)
 //   node og-blog.mjs <slug> [...]    robi od nowa obrazek jednego wpisu, np. automatyzacja-procesow-magazynowych
+//   node og-blog.mjs --okladka       robi od nowa wspolne obrazki reszty strony (og-cover.png i og-cover-en.png, tekst w OKLADKI)
 // Obrazek trafia do assets/og/<adres strony z myslnikami>.png, np. assets/og/blog-automatyzacja-procesow-magazynowych.png.
 // build.mjs wpisuje go w og:image, a check-site.mjs zglasza wpis, ktory obrazka nie ma.
 // Potrzebny Chrome albo Edge. Gdy leza w nietypowym miejscu, podaj sciezke w zmiennej CHROME.
@@ -81,17 +82,55 @@ const podziel = (h1) => {
 
 const wymiary = (png) => { const b = readFileSync(png); return [b.readUInt32BE(16), b.readUInt32BE(20)] }
 
+// Wspolne obrazki reszty strony (strony PL maja og-cover.png, strony EN og-cover-en.png). Uruchomienie: node og-blog.mjs --okladka
+const OKLADKI = [
+  { plik: 'assets/og-cover.png', lang: 'pl', liczba: '160 godzin', linie: ['zaoszczędzonych', 'co miesiąc'],
+    pod: ['Zamówienia z maili same trafiają do ERP.', 'Wdrożyliśmy to u producenta etykiet.'] },
+  { plik: 'assets/og-cover-en.png', lang: 'en', liczba: '160 hours', linie: ['of manual work', 'saved monthly'],
+    pod: ['Email orders land in the ERP by themselves.', 'Implementation at a label producer.'] },
+]
+const SZABLON_OKLADKI = `<!doctype html><html lang="{{LANG}}"><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0}
+body{width:1200px;height:630px;overflow:hidden;position:relative;background:#F8FAFC;color:#0F172A;font-family:${FONT}}
+.pasek{position:absolute;left:0;right:0;top:0;height:12px;background:#00C4B4}
+.kolo{position:absolute;left:758px;top:-304px;width:364px;height:364px;border-radius:50%;background:#EEFCFA}
+.marka{position:absolute;left:80px;top:88px;font-size:52px;font-weight:600;line-height:1;letter-spacing:-.5px;color:#0B3D70}
+.marka i{font-style:normal;color:#00C4B4}
+.tresc{position:absolute;left:80px;bottom:40px}
+.liczba{font-size:112px;font-weight:600;line-height:1;letter-spacing:-2px}
+.linie{margin-top:6px;font-size:62px;font-weight:600;line-height:1.18}
+.pod{margin-top:24px;font-size:29px;line-height:1.38;color:#64748B}
+</style></head><body>
+<div class="pasek"></div><div class="kolo"></div>
+<div class="marka">fluinty<i>.</i></div>
+<div class="tresc"><div class="liczba">{{LICZBA}}</div><div class="linie">{{LINIE}}</div><div class="pod">{{POD}}</div></div>
+</body></html>`
+
+// Zapisuje strone HTML jako PNG 1200x630 przez Chrome albo Edge bez okna.
+const zrzut = (chrome, tmp, strona, png) => {
+  const plik = join(tmp, 'og.html')
+  writeFileSync(plik, strona)
+  rmSync(png, { force: true })
+  execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
+    `--user-data-dir=${join(tmp, 'profil')}`, '--force-device-scale-factor=1', '--window-size=1200,630',
+    '--virtual-time-budget=10000', `--screenshot=${png}`, pathToFileURL(plik).href], { stdio: 'ignore', timeout: 90000 })
+  if (!existsSync(png)) return 'przegladarka nie zapisala obrazka'
+  const [w, h] = wymiary(png)
+  return w === 1200 && h === 630 ? '' : `obrazek ma ${w}x${h}, a ma miec 1200x630`
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === resolve('og-blog.mjs')) {
   const args = process.argv.slice(2)
+  const okladka = args.includes('--okladka')
   const wszystkie = args.includes('--wszystkie')
   const wybrane = args.filter((a) => !a.startsWith('--'))
   const wpisy = [...readFileSync('build.mjs', 'utf8').matchAll(/\bout:\s*'([^']+)'/g)].map((m) => m[1]).filter((o) => WPIS.test(o))
-  const doZrobienia = wpisy.filter((o) => {
+  const doZrobienia = okladka ? [] : wpisy.filter((o) => {
     if (wybrane.length) return wybrane.some((s) => o.split('/').includes(s))
     return wszystkie || !existsSync(ogPlik(o))
   })
   if (wybrane.length && !doZrobienia.length) { console.error(`Nie ma takiego wpisu w build.mjs: ${wybrane.join(', ')}`); process.exit(1) }
-  if (!doZrobienia.length) { console.log('Kazdy wpis ma juz obrazek podgladu.'); process.exit(0) }
+  if (!okladka && !doZrobienia.length) { console.log('Kazdy wpis ma juz obrazek podgladu.'); process.exit(0) }
 
   const chrome = KANDYDACI.find((p) => existsSync(p))
   if (!chrome) { console.error('Nie znalazlem Chrome ani Edge. Podaj sciezke w zmiennej CHROME.'); process.exit(1) }
@@ -100,22 +139,21 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve('og-blog.mjs')) {
   const tmp = mkdtempSync(join(tmpdir(), 'og-blog-'))
   let bledy = 0
   try {
+    if (okladka) {
+      for (const o of OKLADKI) {
+        const blad = zrzut(chrome, tmp, SZABLON_OKLADKI.replace('{{LANG}}', o.lang).replace('{{LICZBA}}', () => html(o.liczba))
+          .replace('{{LINIE}}', () => o.linie.map(html).join('<br>')).replace('{{POD}}', () => o.pod.map(html).join('<br>')), resolve(o.plik))
+        if (blad) { console.error(`  ! ${o.plik}: ${blad}`); bledy++ } else console.log(`  ${o.plik}  ${o.liczba} ${o.linie.join(' ')}`)
+      }
+    }
     for (const out of doZrobienia) {
       if (!existsSync(out)) { console.error(`  ! ${out}: brak zbudowanej strony, najpierw node build.mjs`); bledy++; continue }
       const h1 = readFileSync(out, 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/)
       if (!h1) { console.error(`  ! ${out}: brak h1`); bledy++; continue }
       const [tytul, podtytul] = podziel(tekst(h1[1]))
-      const strona = join(tmp, 'og.html')
-      writeFileSync(strona, SZABLON.replace('{{LANG}}', out.startsWith('en/') ? 'en' : 'pl').replace('{{ZNAK}}', () => ZNAK)
-        .replace('{{TYTUL}}', () => html(tytul)).replace('{{PODTYTUL}}', () => html(podtytul)))
-      const png = resolve(ogPlik(out))
-      rmSync(png, { force: true })
-      execFileSync(chrome, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
-        `--user-data-dir=${join(tmp, 'profil')}`, '--force-device-scale-factor=1', '--window-size=1200,630',
-        '--virtual-time-budget=10000', `--screenshot=${png}`, pathToFileURL(strona).href], { stdio: 'ignore', timeout: 90000 })
-      if (!existsSync(png)) { console.error(`  ! ${out}: przegladarka nie zapisala obrazka`); bledy++; continue }
-      const [w, h] = wymiary(png)
-      if (w !== 1200 || h !== 630) { console.error(`  ! ${out}: obrazek ma ${w}x${h}, a ma miec 1200x630`); bledy++; continue }
+      const blad = zrzut(chrome, tmp, SZABLON.replace('{{LANG}}', out.startsWith('en/') ? 'en' : 'pl').replace('{{ZNAK}}', () => ZNAK)
+        .replace('{{TYTUL}}', () => html(tytul)).replace('{{PODTYTUL}}', () => html(podtytul)), resolve(ogPlik(out)))
+      if (blad) { console.error(`  ! ${out}: ${blad}`); bledy++; continue }
       console.log(`  ${ogPlik(out)}  ${tytul}${podtytul ? ' / ' + podtytul : ''}`)
     }
   } finally {
