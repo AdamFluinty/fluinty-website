@@ -193,3 +193,28 @@
     if (btn) btn.addEventListener('click', play);
   });
 })();
+
+/* Pomiar zgłoszeń w Analytics: wejście na stronę podziękowania po wysłaniu formularza
+   i umówione spotkanie w osadzonym Calendly. Jedno zgłoszenie na sesję, żeby odświeżenie strony nie dublowało. */
+(function () {
+  if (typeof window.gtag !== 'function') return;
+  var sciezka = location.pathname;
+  var raz = function (klucz) {
+    try {
+      if (sessionStorage.getItem(klucz)) return false;
+      sessionStorage.setItem(klucz, '1');
+    } catch (e) { /* bez dostępu do sessionStorage liczymy każde wejście */ }
+    return true;
+  };
+  if (/\/(dziekujemy|thank-you)\/?$/.test(sciezka) && raz('fl-zgloszenie')) {
+    window.gtag('event', 'zgloszenie_formularz', { strona: sciezka });
+  }
+  window.addEventListener('message', function (e) {
+    var host = '';
+    try { host = new URL(e.origin).hostname; } catch (err) { return; }
+    if (!/(^|\.)calendly\.com$/.test(host)) return;
+    if (e.data && e.data.event === 'calendly.event_scheduled' && raz('fl-spotkanie')) {
+      window.gtag('event', 'umowione_spotkanie', { strona: sciezka });
+    }
+  });
+})();
