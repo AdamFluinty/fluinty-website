@@ -1,5 +1,12 @@
 # CLAUDE.md — fluinty-website
 
+## Piszemy po polsku, nie tłumaczymy z angielskiego
+
+Każdy tekst po polsku (dla klienta, w plikach, w commitach i w odpowiedziach w czacie) piszemy od razu po polsku. Nie układamy zdania po angielsku, żeby je potem przełożyć. Kalka bywa gramatycznie poprawna, a i tak słychać w niej tłumaczenie. To najczęstszy powód, dla którego Adam odrzuca tekst.
+
+Każde zdanie sprawdzamy testem telefonu: czy powiedziałbyś je tak na głos? Jeśli nie, piszemy je od nowa, bo poprawka zostawia angielski szkielet. Najwięcej kalek siedzi w pierwszym i ostatnim zdaniu, w nagłówkach i w wezwaniu do działania. Wzorce kalek: `~/.claude/skills/przeglad-grumpa/jezyk.md`. Złapane kalki: `Documents/fluinty_agent_AI/CLAUDE.md`, sekcja „piszemy po polsku, nie tłumaczymy”.
+
+
 > Root of the `fluinty-website` repo (separate from the AgentAI business-ops
 > repo). Scopes the agent to this repo only: site code, content, deploy.
 
