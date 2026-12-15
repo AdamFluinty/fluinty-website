@@ -160,7 +160,7 @@
     "description": "Pokazujemy automatyzację biznesu na przykładach z polskich firm: zamówień do ERP, faktur, reklamacji i sprzedaży. Podpowiadamy, jak policzyć, czy się opłaca, i od którego procesu zacząć.",
     "inLanguage": "pl-PL",
     "datePublished": "2026-10-02",
-    "dateModified": "2026-12-11",
+    "dateModified": "2026-12-15",
     "mainEntityOfPage": "https://fluinty.pl/blog/automatyzacja-biznesu/",
     "author": { "@type": "Person", "name": "Adam Nelip", "url": "https://fluinty.pl/zespol/adam-nelip/" },
     "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
@@ -171,11 +171,11 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "Ile kosztuje automatyzacja biznesu w małej firmie?", "acceptedAnswer": { "@type": "Answer", "text": "U nas pierwsza rozmowa jest bezpłatna, audyt kosztuje 2 500 zł netto i odliczamy go od wdrożenia, a wdrożenie zaczyna się od 5 000 zł. Opieka po wdrożeniu kosztuje od 500 zł miesięcznie i jest opcjonalna. Dokładną kwotę podajemy po audycie." } },
+      { "@type": "Question", "name": "Ile kosztuje automatyzacja biznesu w małej firmie?", "acceptedAnswer": { "@type": "Answer", "text": "U nas pierwsza rozmowa jest bezpłatna, audyt kosztuje 2 500 zł netto i odliczamy go od wdrożenia, a wdrożenie zaczyna się od 5 000 zł netto. Opieka po wdrożeniu kosztuje od 500 zł netto miesięcznie i jest opcjonalna. Dokładną kwotę podajemy po audycie." } },
       { "@type": "Question", "name": "Ile trwa wdrożenie automatyzacji?", "acceptedAnswer": { "@type": "Answer", "text": "Audyt zajmuje około dwóch dni. Wdrożenie trwa od trzech do siedmiu tygodni, zależnie od zakresu." } },
       { "@type": "Question", "name": "Czy do automatyzacji trzeba wymienić ERP albo inne systemy?", "acceptedAnswer": { "@type": "Answer", "text": "Nie. Podłączamy automat do skrzynki, ERP, Excela czy CRM, z których już korzystacie. Jeśli system nie ma API, automat klika w nim to samo, co klikałby pracownik." } },
       { "@type": "Question", "name": "Od jakiej skali automatyzacja się opłaca?", "acceptedAnswer": { "@type": "Answer", "text": "Od momentu, w którym ktoś robi ręcznie tę samą czynność dzień w dzień. Liczymy to z Wami przed umową: liczba powtórzeń pomnożona przez czas jednego powtórzenia i przez koszt godziny pracy. Jeśli wynik nie pokrywa kosztu automatu, mówimy to wprost." } },
-      { "@type": "Question", "name": "Czy modele AI uczą się na danych naszej firmy?", "acceptedAnswer": { "@type": "Answer", "text": "Nie. Do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Korzystamy z API OpenAI i Google, a ich warunki nie pozwalają uczyć modeli na danych klientów. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem." } },
+      { "@type": "Question", "name": "Czy modele AI uczą się na danych naszej firmy?", "acceptedAnswer": { "@type": "Answer", "text": "Nie dajemy na to zgody. Korzystamy z płatnego API OpenAI i Google, a do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem." } },
       { "@type": "Question", "name": "A jeśli automat się pomyli?", "acceptedAnswer": { "@type": "Answer", "text": "Automat wpisuje dane do systemu dopiero na końcu. Wcześniej sprawdza komplet danych, a wszystko, czego nie jest pewien, odsyła do człowieka. Każdy wpis ma log z linkiem do źródła, więc łatwo go cofnąć. Przez 30 dni od odbioru poprawki są w cenie." } }
     ]
   }
@@ -339,8 +339,7 @@
             godzinach i 60&nbsp;zł za godzinę wychodzi 7&nbsp;200&nbsp;zł miesięcznie, czyli 86&nbsp;400&nbsp;zł rocznie. Tak liczy
             <a href="../../#kalkulator">kalkulator na naszej stronie głównej</a>, można tam podstawić własne
             liczby.</p>
-          <p class="body-2">Z drugiej strony jest koszt automatu. U nas wdrożenie kosztuje od
-            5&nbsp;000&nbsp;zł, a opieka po wdrożeniu od 500&nbsp;zł miesięcznie, jeśli ktoś jej chce.
+          <p class="body-2">Z drugiej strony jest koszt automatu. U nas wdrożenie kosztuje od 5&nbsp;000&nbsp;zł netto, a opieka po wdrożeniu od 500&nbsp;zł netto miesięcznie, jeśli ktoś jej chce.
             Wszystkie kwoty są netto, a dokładną wycenę podajemy po audycie. Jeśli czynność powtarza się 15&nbsp;razy
             w miesiącu, automat może się nie zwrócić nigdy. Wtedy mówimy to przed umową, bo wolimy stracić zlecenie,
             niż wystawić fakturę za coś, co się nie zwróci.</p>
@@ -383,9 +382,7 @@
           <p class="body-2">Automat budowany pod firmę opłaca się wtedy, gdy proces łączy kilka systemów, dane przychodzą
             w różnych formatach albo system nie ma API. Nasze automaty działają w n8n, na naszym serwerze albo na serwerze klienta, a dokumenty czytają przez modele AI udostępniane przez API OpenAI i Google.</p>
           <p class="body-2">Przy każdym dostawcy dopytajcie o dane. Dokąd trafiają Wasze maile i faktury, czy model
-            może się na nich uczyć, kto ma dostęp do systemów i jak ten dostęp odebrać. U nas do modelu trafia tylko
-            fragment dokumentu potrzebny do odczytu, warunki API nie pozwalają uczyć modeli na Waszych danych,
-            a dostęp przez konto techniczne odbieracie jednym kliknięciem. Umowę powierzenia podpisujemy przed
+            może się na nich uczyć, kto ma dostęp do systemów i jak ten dostęp odebrać. U nas do modelu trafia tylko fragment dokumentu potrzebny do odczytu, a dostawcom AI nie dajemy zgody na trenowanie modeli na Waszych danych. Dostęp przez konto techniczne odbieracie jednym kliknięciem. Umowę powierzenia podpisujemy przed
             startem.</p>
 
           <h3 id="zespol">Szkolenie pracowników: mniej, niż się wydaje</h3>
@@ -428,8 +425,7 @@
                 <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
               </summary>
               <div class="answer">U nas pierwsza rozmowa jest bezpłatna, audyt kosztuje 2&nbsp;500&nbsp;zł netto i odliczamy
-                go od wdrożenia, a wdrożenie zaczyna się od 5&nbsp;000&nbsp;zł.
-                Opieka po wdrożeniu kosztuje od 500&nbsp;zł miesięcznie i jest opcjonalna. Dokładną kwotę podajemy po
+                go od wdrożenia, a wdrożenie zaczyna się od 5&nbsp;000&nbsp;zł netto. Opieka po wdrożeniu kosztuje od 500&nbsp;zł netto miesięcznie i jest opcjonalna. Dokładną kwotę podajemy po
                 audycie, <a href="../../#cennik">cały cennik jest na stronie głównej</a>.</div>
             </details>
             <details>
@@ -460,7 +456,7 @@
                 <h3>Czy modele AI uczą się na danych naszej firmy?</h3>
                 <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
               </summary>
-              <div class="answer">Nie. Do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Korzystamy z API OpenAI i Google, a ich warunki nie pozwalają uczyć modeli na danych klientów. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem.</div>
+              <div class="answer">Nie dajemy na to zgody. Korzystamy z płatnego API OpenAI i Google, a do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem.</div>
             </details>
             <details>
               <summary>

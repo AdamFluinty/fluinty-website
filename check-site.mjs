@@ -7,7 +7,11 @@ import { WPIS } from './og-blog.mjs'
 // Strony bierzemy z listy w build.mjs, zeby nowa strona albo wpis nie wypadly ze sprawdzania
 const PAGES = [...readFileSync('build.mjs', 'utf8').matchAll(/\bout:\s*'([^']+)'/g)].map((m) => m[1])
 
-const BANNED = [/Sistrade/i, /LUXE/, /Tax-Libris/i, /440 tys/i, /7\s*900/, /24\s*900/, /39 zł\s*\/\s*pojazd/i, /potwierdził klient/i, /potwierdzone przez klienta/i, /Kontakt referencyjny/i, /reference contact at the client/i, /ręcznej poprawki/i, /poprawek ręcznych/i, /manual correction/i]
+const BANNED = [/Sistrade/i, /LUXE/, /Tax-Libris/i, /440 tys/i, /7\s*900/, /24\s*900/, /39 zł\s*\/\s*pojazd/i, /potwierdził klient/i, /potwierdzone przez klienta/i, /Kontakt referencyjny/i, /reference contact at the client/i, /ręcznej poprawki/i, /poprawek ręcznych/i, /manual correction/i,
+  // za dostawców AI nie obiecujemy, że nie trenują modeli; opisujemy tylko nasze ustawienia albo cytujemy ich warunki
+  /nie pozwalają uczyć modeli/i, /Duzi dostawcy nie uczą/i, /do not allow training/i,
+  // audyt przegląda kilka procesów i wskazuje jeden na start
+  /audyt jednego procesu/i, /audit of one process/i]
 
 // Osoby, ktore moga wystepowac na stronie: karty w sekcji zespolu, autorzy wpisow, podstrony w zespol/
 // i zdjecia w assets/zespol/. Zanim ktos nowy pojawi sie na stronie, dopisujemy go tutaj.
@@ -28,6 +32,13 @@ for (const page of PAGES) {
   const left = html.match(/\{\{[A-Z_]+\}\}/g)
   if (left) note(page, `niepodmienione ${[...new Set(left)].join(', ')}`)
   for (const re of BANNED) if (re.test(html)) note(page, `zakazana fraza ${re}`)
+
+  // ceny Fluinty zawsze z „netto” albo „net” (wpis o wezwaniu do zapłaty podaje kwoty z ustawy, nie nasze ceny)
+  if (!page.includes('wezwanie')) {
+    const tekst = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&middot;/g, '·').replace(/\s+/g, ' ')
+    for (const m of tekst.matchAll(/\b(2 500|od 5 000|od 500) zł(?! netto)/g)) note(page, `cena bez netto: ${m[0]}`)
+    for (const m of tekst.matchAll(/\b(2,500|from 5,000|from 500) PLN(?! net)/g)) note(page, `cena bez net: ${m[0]}`)
+  }
 
   // linki wewnetrzne
   const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])
