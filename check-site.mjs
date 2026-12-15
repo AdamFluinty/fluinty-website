@@ -13,7 +13,9 @@ const BANNED = [/Sistrade/i, /LUXE/, /Tax-Libris/i, /440 tys/i, /7\s*900/, /24\s
   // nazw dostawców AI nie podajemy przy naszych automatach i przy warunkach dostawców (Adam, 15.12.2026)
   /API OpenAI i Google/i, /OpenAI and Google APIs/i, /OpenAI pisze/i, /warunków OpenAI/i,
   // audyt przegląda kilka procesów i wskazuje jeden na start
-  /audyt jednego procesu/i, /audit of one process/i]
+  /audyt jednego procesu/i, /audit of one process/i,
+  // zapowiedzi wpisów, których nie ma
+  /coming soon/i]
 
 // Osoby, ktore moga wystepowac na stronie: karty w sekcji zespolu, autorzy wpisow, podstrony w zespol/
 // i zdjecia w assets/zespol/. Zanim ktos nowy pojawi sie na stronie, dopisujemy go tutaj.

@@ -1,0 +1,306 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak w pozostalych wpisach) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* kto co robi: trzy kafelki pod definicja, na telefonie jeden pod drugim */
+    [data-post] .art-roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    [data-post] .art-roles > div { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    [data-post] .art-roles .body-2 { font-size: 15.5px; line-height: 1.5; }
+    @media (max-width: 640px) { [data-post] .art-roles { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "AI automation for business: four examples from Polish companies and what it costs",
+    "description": "AI automation shown through four automation projects at Polish companies. The audit costs 2,500 PLN net and a rollout starts at 5,000 PLN net.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-15",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/ai-automation/",
+    "author": { "@type": "Person", "name": "Adam Nelip", "url": "https://fluinty.pl/zespol/adam-nelip/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Will AI automation replace our employees?", "acceptedAnswer": {"@type": "Answer", "text": "The same team handles more cases, because the retyping and the searching for data go to the automation. The important conversations with customers and the decisions stay with people."}},
+      {"@type": "Question", "name": "Will our data be sent to an AI model?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, but only what has to be read, such as the text of one email or a single attachment. Where this data goes and how we protect it is covered in the post Is AI safe for company data."}},
+      {"@type": "Question", "name": "Do we have to change our software?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. The automation connects to what you already use, such as email or an ERP system. If the software cannot be connected to anything, a robot enters the data in the same windows an employee would use."}},
+      {"@type": "Question", "name": "What do you build AI automations in?", "acceptedAnswer": {"@type": "Answer", "text": "Most often in n8n, on our server or on yours if you prefer. To read documents we use AI models through an API, and where the data always has the same layout, plain rules are enough."}}
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Guide</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">AI automation for business: four examples from Polish companies and what it costs</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/adam-nelip.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);">Adam Nelip &middot; 6 min read &middot; <time datetime="2026-12-11">11 December 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">AI automation is useful where rule-based automation breaks down: emails that every customer writes in their own way, PDFs in different layouts, and photos. Through four automation projects at Polish companies, we show what the AI does in such an automation, what rule-based software does and what a person does. The audit costs 2,500&nbsp;PLN net and a rollout starts at 5,000&nbsp;PLN net.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Table of contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this article</p>
+          <ol>
+            <li><a href="#co-to">What AI automation is</a></li>
+            <li><a href="#agent">What an AI agent is</a></li>
+            <li><a href="#przyklady">Four examples</a></li>
+            <li><a href="#bez-ai">Where you do not need AI</a></li>
+            <li><a href="#koszt">What it costs</a></li>
+            <li><a href="#start">Where to start</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="{{ROOT}}en/#calculator">Work out what manual work costs you
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="co-to">What AI automation is</h2>
+          <p class="body-2">In AI automation, an artificial intelligence model reads emails and documents that no set of rules can describe, and pulls the data out of them. Rule-based software takes over from there, and a person has the last word.</p>
+          <p class="body-2">Rule-based software follows fixed rules, for example: if a column holds an inspection date, send a reminder a month ahead. That works very well as long as the data always arrives in the same form. The trouble is that in a company very little does. Every customer sends an order in their own way: sometimes in the body of an email, sometimes as a PDF, sometimes as a photo of a handwritten note. Complaints come in German and English, and customers often attach a photo of the damage. This is where AI helps.</p>
+          <p class="body-2">A model sometimes misreads a document, so before anything reaches the system, a program checks that all the fields are there. At Eticod it also checks customers and item codes. A document that fails this check goes to a person. In a well-built process, the work is split like this:</p>
+          <div class="art-roles">
+            <div><p class="eyebrow">Rule-based software</p><p class="body-2">works out dates and enters data into the system</p></div>
+            <div><p class="eyebrow">AI</p><p class="body-2">reads emails, PDFs, scans and photos</p></div>
+            <div><p class="eyebrow">Person</p><p class="body-2">judges unusual cases and talks to the customer when something needs clearing up</p></div>
+          </div>
+
+          <h2 id="agent">What an AI agent is</h2>
+          <p class="body-2">An AI agent is an automation that decides for itself what to do next, but only within limits we set. At Bodtech the agent reads a complaint and chooses what to do with it: it passes a request for a phone call to a person, asks the customer for a missing complaint number, and sends a complete case to the assessor. It writes to the customer only in such simple cases.</p>
+          <p class="body-2">When software cannot be connected to anything, an RPA robot (robotic process automation) enters the data in the same windows an employee uses. There is more in the post <a href="{{ROOT}}en/blog/what-is-rpa/">What is RPA</a>.</p>
+
+          <h2 id="przyklady">How AI automation works in Polish companies: four examples</h2>
+          <h3>Label printing company: orders from emails go into the ERP</h3>
+          <p class="body-2">Eticod, in Katowice, gets 300 to 500 orders a month, and every customer sends them in their own way. Retyping one used to take someone 20–25 minutes.</p>
+          <ul class="art-list body-2">
+            <li><b>The AI</b> reads the body of the email and the attachment, then pulls out item codes, quantities and deadlines.</li>
+            <li><b>The program</b> checks that all the fields are there and works out the dispatch and production dates. A robot enters the order into the ERP in the same windows an employee uses, because the printing company's software cannot be connected to anything.</li>
+            <li><b>A person</b> completes orders where something is missing, for example an item code when the customer writes only &ldquo;same as last time&rdquo;.</li>
+          </ul>
+          <p class="body-2">By our calculation the team saves about 160&nbsp;hours a month, and since the automation went live in March 2026 not a single incorrect entry has reached the system. <a href="{{ROOT}}en/case-studies/eticod/">The Eticod case study</a>.</p>
+
+          <h3>Display stand maker: invoices from emails go into a spreadsheet</h3>
+          <p class="body-2">At Holbox, invoices arrive by email as PDFs or scans. The team retyped them into spreadsheets, which took 30 to 40&nbsp;hours a month.</p>
+          <ul class="art-list body-2">
+            <li><b>The AI</b> reads the PDF or scan and pulls out the supplier, number, dates and amounts.</li>
+            <li><b>The program</b> checks there are no empty fields and enters the invoice into a spreadsheet with a log. Invoices that always have the same layout have been read by rule-based software since December 2026. We no longer use AI for those.</li>
+            <li><b>A person</b> completes documents with an empty or unreadable field.</li>
+          </ul>
+          <p class="body-2">Since November 2025 the automation has entered about 2,400 documents into the spreadsheet. <a href="{{ROOT}}en/case-studies/holbox/">The Holbox case study</a>.</p>
+
+          <h3>Foundry: the assessor gets a complete complaint</h3>
+          <p class="body-2">Bodtech, in Wodzisław Śląski, receives about 20 complaints a month. Customers write in different languages and attach photos of the damage, and before a case reached the assessor, someone spent roughly an hour on it.</p>
+          <ul class="art-list body-2">
+            <li><b>The AI</b> recognises the language and describes the damage in the photos. When the complaint number is missing, it asks the customer for it in their own language.</li>
+            <li><b>The program</b> opens the case in the register, saves the photos to the complaint folder and sends the complete file to the assessor.</li>
+            <li><b>A person</b> assesses the complaint. If a customer asks for a phone call, someone on the team gets that request straight away.</li>
+          </ul>
+          <p class="body-2"><a href="{{ROOT}}en/case-studies/bodtech/">The Bodtech case study</a>.</p>
+
+          <h3>Courier subcontractor: the system tracks deadlines and the manager assigns costs</h3>
+          <p class="body-2">Art-Tim is a subcontractor to courier companies, and its vehicles run in five cities.</p>
+          <ul class="art-list body-2">
+            <li><b>The AI</b> reads insurance policies and inspection documents from emails.</li>
+            <li><b>The program</b> enters the dates in the register and sends a reminder a month before a deadline. It also pulls orders from the parts wholesaler.</li>
+            <li><b>A person</b> assigns the cost to a vehicle. It takes the manager 30&nbsp;seconds, and the automation has no way of knowing which vehicle a part was bought for.</li>
+          </ul>
+          <p class="body-2">According to data from the client's system, monthly purchase costs fell by 30% between March and July 2026. The AI does nothing in this part. Rule-based software and a manager do the work, and the manager sees the cost of each vehicle as it comes in. <a href="{{ROOT}}en/case-studies/art-tim/">The Art-Tim case study</a>.</p>
+
+          <aside class="art-cta" id="rozmowa" aria-label="Free consultation">
+            <p class="art-cta-title">Tell us about one process.</p>
+            <p class="art-cta-text">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a free consultation</a>
+          </aside>
+
+          <h2 id="bez-ai">Where you do not need AI</h2>
+          <p class="body-2">Rule-based software is enough when the data always arrives in the same form, such as an export from a system or a document with a fixed layout. It is cheaper then and works the same way every time. That's why at Holbox rule-based software now reads some of the invoices.</p>
+          <p class="body-2">We do not hand decisions to AI. A model can at most ask a customer for a missing number, but the assessor assesses the complaint and a person deals with unusual cases.</p>
+          <p class="body-2">Time matters too. Twenty cases a month at an hour each are worth automating, but twenty cases at a minute each are cheaper to keep doing by hand.</p>
+          <p class="body-2">An AI model is a service that its provider can change at any time. That's why the program checks every result in the same way, even long after the rollout.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>Start with the process.</b> Anyone who goes looking for a place to put AI rarely finds something that pays back. It is better to write down what someone in your company does by hand every day, and only then check whether AI would help with it.</p>
+          </aside>
+
+          <h2 id="koszt">What AI automation costs</h2>
+          <ul class="art-list body-2">
+            <li><b>The call</b> lasts half an hour and costs nothing. First you tell us where you think time is lost, then we tell you what we could do. <a href="{{ROOT}}en/contact/">Book a call</a>.</li>
+            <li><b>The audit</b> costs 2,500&nbsp;PLN net. For about two days we check what can be automated and whether it will pay back. At the end you get a summary, and we deduct the audit fee from the rollout. There is more in the post <a href="{{ROOT}}en/blog/process-audit/">Process audit before automation</a>.</li>
+            <li><b>A rollout</b> costs from 5,000&nbsp;PLN net and takes three to seven weeks. We give the exact price after the audit. 30 days of fixes are included in the price.</li>
+            <li><b>Care</b> (ongoing support and maintenance) after the rollout costs from 500&nbsp;PLN net a month and is optional. The first month is free; after that, you can cancel with one month's notice.</li>
+            <li><b>The AI model</b> is paid for separately, and the amount depends on how much the model reads and writes. One document costs pennies, so for a few hundred one- or two-page documents a month it usually comes to anything from a few to a few dozen zlotys. Providers change their prices from time to time, so we work out the exact amount when we quote.</li>
+          </ul>
+          <p class="body-2">Most of the work goes into exceptions and into connecting to your software. The AI itself is a small part of the cost. You will find the same amounts in the <a href="{{ROOT}}en/#pricing">prices on the homepage</a>.</p>
+
+          <h2 id="start">Where to start with AI automation in your company</h2>
+          <p class="body-2">Before you order process automation with AI, run a simple test. Take one order or complaint and check whose hands it passes through. Count how many times someone retyped the same data and how long it took. If it costs someone hours a week and the documents arrive in different layouts, there is work for AI here. If the layout is always the same, rule-based software is enough.</p>
+          <p class="body-2">You can work out what your manual work costs in the <a href="{{ROOT}}en/#calculator">calculator on our homepage</a>. How to choose the first process is covered in more depth in the post <a href="{{ROOT}}en/blog/business-automation/">Business automation for small and mid-sized companies</a>, and manufacturing plants in the post <a href="{{ROOT}}en/blog/manufacturing-process-automation/">Manufacturing process automation</a>. If it comes to hours a week, <a href="{{ROOT}}en/contact/">tell us about that process on a free call</a>.</p>
+
+          <h2 id="pytania">Frequently asked questions</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Will AI automation replace our employees?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">The same team handles more cases, because the retyping and the searching for data go to the automation. The important conversations with customers and the decisions stay with people.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Will our data be sent to an AI model?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes, but only what has to be read, such as the text of one email or a single attachment. Where this data goes and how we protect it is covered in the post <a href="{{ROOT}}en/blog/ai-data-security/">Is AI safe for company data</a>.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Do we have to change our software?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Usually not. The automation connects to what you already use, such as email or an ERP system. If the software cannot be connected to anything, a robot enters the data in the same windows an employee would use.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>What do you build AI automations in?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Most often in n8n, on our server or on yours if you prefer. To read documents we use AI models through an API, and where the data always has the same layout, plain rules are enough.</div>
+            </details>
+          </div>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <svg width="380" height="66" viewBox="0 0 380 66" fill="none" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet" style="opacity: .9; max-width: 100%; height: auto;" aria-hidden="true">
+          <path d="M 62,33 H 168" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <path d="M 212,33 H 318" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <circle class="flow-orb" r="3.5" fill="#5FE9D7" opacity="0">
+            <set attributeName="opacity" to="0.95" begin="0.4s"></set><animateMotion dur="4.2s" begin="0.4s" repeatCount="indefinite" path="M 62,33 H 318"></animateMotion>
+          </circle>
+          <circle cx="190" cy="33" r="24" stroke="#2DD4BF" stroke-width="1" fill="none">
+            <animate attributeName="r" from="24" to="40" dur="2.8s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2.8s" repeatCount="indefinite"></animate>
+          </circle>
+          <rect x="28" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <rect x="36" y="26" width="18" height="14" rx="2.5" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></rect>
+          <path d="M 37,28 L 45,35 L 53,28" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></path>
+          <rect x="168" y="11" width="44" height="44" rx="12" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.2"></rect>
+          <path d="M 190,19 L 193.2,29.8 204,33 193.2,36.2 190,47 186.8,36.2 176,33 186.8,29.8 Z" fill="#2DD4BF" opacity="0.9"></path>
+          <rect x="318" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <path d="M 328,33 l 4.5,4.5 9,-9.5" stroke="#2DD4BF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <h2 id="cta-h">Tell us about one process.</h2>
+        <p class="lead" style="max-width: 580px;">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a free consultation</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>

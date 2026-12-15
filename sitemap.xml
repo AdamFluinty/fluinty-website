@@ -121,6 +121,18 @@
 
   <url>
     <loc>https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/warehouse-process-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/warehouse-process-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/warehouse-process-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/" />
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -128,6 +140,18 @@
 
   <url>
     <loc>https://fluinty.pl/blog/automatyzacja-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/ai-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-ai/" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/ai-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-ai/" />
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -135,34 +159,94 @@
 
   <url>
     <loc>https://fluinty.pl/blog/audyt-procesow-w-firmie/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/audyt-procesow-w-firmie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/process-audit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/audyt-procesow-w-firmie/" />
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/process-audit/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/audyt-procesow-w-firmie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/process-audit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/audyt-procesow-w-firmie/" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://fluinty.pl/blog/automatyzacja-procesow-produkcyjnych/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-procesow-produkcyjnych/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/manufacturing-process-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-procesow-produkcyjnych/" />
     <lastmod>2026-11-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/manufacturing-process-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-procesow-produkcyjnych/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/manufacturing-process-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-procesow-produkcyjnych/" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://fluinty.pl/blog/co-to-jest-rpa/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/co-to-jest-rpa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/what-is-rpa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/co-to-jest-rpa/" />
     <lastmod>2026-11-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/what-is-rpa/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/co-to-jest-rpa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/what-is-rpa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/co-to-jest-rpa/" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://fluinty.pl/blog/wezwanie-do-zaplaty-przypomnienie-o-platnosci/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/wezwanie-do-zaplaty-przypomnienie-o-platnosci/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/payment-reminders/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/wezwanie-do-zaplaty-przypomnienie-o-platnosci/" />
     <lastmod>2026-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/payment-reminders/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/wezwanie-do-zaplaty-przypomnienie-o-platnosci/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/payment-reminders/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/wezwanie-do-zaplaty-przypomnienie-o-platnosci/" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://fluinty.pl/blog/bezpieczenstwo-danych-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/bezpieczenstwo-danych-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/ai-data-security/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/bezpieczenstwo-danych-ai/" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/ai-data-security/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/bezpieczenstwo-danych-ai/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/ai-data-security/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/bezpieczenstwo-danych-ai/" />
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -180,6 +264,18 @@
 
   <url>
     <loc>https://fluinty.pl/blog/automatyzacja-biznesu/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-biznesu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/business-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-biznesu/" />
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fluinty.pl/en/blog/business-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://fluinty.pl/blog/automatyzacja-biznesu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fluinty.pl/en/blog/business-automation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fluinty.pl/blog/automatyzacja-biznesu/" />
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

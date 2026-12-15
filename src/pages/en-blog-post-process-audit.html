@@ -1,0 +1,332 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak w pozostalych wpisach) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* przykladowe podsumowanie audytu: tabela, na telefonie kazdy wiersz to osobny blok */
+    [data-post] .aud { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+    [data-post] .aud table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+    [data-post] .aud caption { text-align: left; padding: 14px 18px; background: var(--gray); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+    [data-post] .aud caption b { color: var(--text); }
+    [data-post] .aud th, [data-post] .aud td { text-align: left; vertical-align: middle; padding: 13px 18px; border-bottom: 1px solid var(--line); }
+    [data-post] .aud tbody tr:last-child > * { border-bottom: 0; }
+    [data-post] .aud thead th { font-size: 13px; font-weight: 600; color: var(--text-3); }
+    [data-post] .aud tbody th { font-weight: 600; color: var(--text); }
+    [data-post] .aud tbody th span { display: block; font-weight: 400; font-size: 13.5px; color: var(--text-3); }
+    [data-post] .aud .aud-h { font-family: var(--mono); white-space: nowrap; color: var(--text); }
+    [data-post] .aud-tag { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 600; line-height: 1.35; background: var(--gray); color: var(--text-2); }
+    [data-post] .aud-tag-1 { background: rgba(0,196,180,.14); color: var(--teal-text); }
+    @media (max-width: 640px) {
+      [data-post] .aud thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      [data-post] .aud table, [data-post] .aud caption, [data-post] .aud tbody { display: block; }
+      [data-post] .aud tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+      [data-post] .aud tbody tr:last-child { border-bottom: 0; }
+      [data-post] .aud tbody th, [data-post] .aud tbody td { padding: 0; border: 0; }
+      [data-post] .aud tbody td:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Process audit before automation: what you get and why it is worth doing",
+    "description": "What a process audit is, what it costs and what the summary looks like. Plus the cases where an audit is not worth the money.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/process-audit/",
+    "author": { "@type": "Person", "name": "Adam Nelip", "url": "https://fluinty.pl/zespol/adam-nelip/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Why do you charge for the audit?", "acceptedAnswer": {"@type": "Answer", "text": "Because for two days we talk to the people who do the work and measure how long it takes them. The half-hour call is free. It is enough for us to get to know each other, but not enough to measure anything."}},
+      {"@type": "Question", "name": "Do we have to order a rollout after the audit?", "acceptedAnswer": {"@type": "Answer", "text": "No. You pay for the audit, you get the summary, and you decide what happens next."}},
+      {"@type": "Question", "name": "Who in our company needs to be involved?", "acceptedAnswer": {"@type": "Answer", "text": "At the start the managing director and the managers, then the people who do the work every day. Someone from IT helps too. The managing director, or someone who can decide on a rollout, has to attend the summary meeting."}},
+      {"@type": "Question", "name": "Is a process audit the same as an AI audit?", "acceptedAnswer": {"@type": "Answer", "text": "In our case, yes. For each process we check whether AI would help or whether rule-based automation is enough. We do not check whether your company complies with the EU's AI Act. Examples from our rollouts are in the post AI automation for business."}},
+      {"@type": "Question", "name": "Do you run audits in manufacturing companies?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We look at what reaches the office, such as orders and complaints. We do not touch machines or production lines."}}
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Guide</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">Process audit before automation: what you get and why it is worth doing</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/adam-nelip.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);">Adam Nelip &middot; 5 min read &middot; <time datetime="2026-12-08">8 December 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">Before you automate anything, it is worth checking that it will pay off. During the audit we spend about two days talking to your people and measuring how much time they lose on repetitive work. Then we tell you what is worth handing to an automation and what to leave with people. It costs 2,500&nbsp;PLN net.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Table of contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this article</p>
+          <ol>
+            <li><a href="#na-czym-polega">What the audit involves</a></li>
+            <li><a href="#dwa-dni">How the two days go</a></li>
+            <li><a href="#wyniki">What you get afterwards</a></li>
+            <li><a href="#dlaczego-warto">Why it is worth doing</a></li>
+            <li><a href="#kiedy-nie">When it is not worth the money</a></li>
+            <li><a href="#koszt">What it costs</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="{{ROOT}}en/#calculator">Work out what manual work costs you
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="na-czym-polega">What a process audit involves</h2>
+          <p class="body-2">A process is simply something your company does over and over. An order comes in, someone enters it into the system, checks whether the goods are in stock and replies to the customer. Tomorrow they do the same with the next one.</p>
+          <p class="body-2">In the audit we list these processes one by one. We ask how many times a month each one repeats, how long it takes and what happens when someone makes a mistake. Only then can you see where an automation pays for itself and where it would only cause trouble.</p>
+          <p class="body-2">The word &ldquo;audit&rdquo; sounds like an inspection, but we do not grade anyone. Checking the books is for a statutory auditor, and checking standards is for an ISO auditor. All we care about is where people lose time.</p>
+
+          <h2 id="dwa-dni">How the two days go</h2>
+          <p class="body-2">On the first day we sit down with the managing director and the managers and write down everything the company does repeatedly. Then we talk to the people who do it. We ask them to open, say, the latest order and show us step by step what they did with it. You can see straight away how long it takes.</p>
+          <p class="body-2">We learn the most from these conversations. A manager knows the rules, but the exceptions are known by the person who handles them every day. They will tell us that one customer sends a photo of a handwritten note and another writes &ldquo;the usual&rdquo;. Whether an automation copes depends on exceptions like these.</p>
+          <p class="body-2">Then we choose the starting process together, and on the second day we map it out step by step. With your IT person, or the company that looks after your software, we check how to reach the data. At the end we sit down with the managing director and say what we found.</p>
+          <p class="body-2">If we work remotely, we do the same over video calls and people share their screens.</p>
+          <p class="body-2">You do not need to prepare any reports. What you should do is tell your people beforehand why we are talking to them. If they think someone is assessing them, they will not tell us about half of what matters.</p>
+
+          <h2 id="wyniki">What you get after the audit</h2>
+          <p class="body-2">You get a summary you can show to a business partner or the board. Usually we turn it into a web page and give you a password for it. If you prefer a file, you get a PDF.</p>
+          <p class="body-2">It lists the processes your people told us about. For those that take the most time, we write how many hours they take and what we recommend. A list like that might look like this:</p>
+          <div class="aud">
+            <table>
+              <caption><b>Wholesaler of agricultural machinery parts</b>, 40 people, one month of work. The company and the figures are made up.</caption>
+              <thead>
+                <tr><th scope="col">Recurring task</th><th scope="col">Hours</th><th scope="col">Our advice</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Entering orders from emails into the system <span>420 times, 8 minutes each</span></th>
+                  <td class="aud-h">56 hrs</td>
+                  <td><span class="aud-tag aud-tag-1">Start here</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Replying to customers about whether a part is in stock <span>600 times, 4 minutes each</span></th>
+                  <td class="aud-h">40 hrs</td>
+                  <td><span class="aud-tag aud-tag-1">Do this second</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Finding equivalent parts over the phone <span>150 times, 12 minutes each</span></th>
+                  <td class="aud-h">30 hrs</td>
+                  <td><span class="aud-tag">Leave it with people</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Entering deliveries from paper delivery notes <span>180 times, 6 minutes each</span></th>
+                  <td class="aud-h">18 hrs</td>
+                  <td><span class="aud-tag">This can wait</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Sales report for the owner <span>once a month</span></th>
+                  <td class="aud-h">3 hrs</td>
+                  <td><span class="aud-tag">Leave it, it will not pay back</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="body-2">We recommend starting with orders because there are many of them and most look alike. Finding equivalent parts stays with people, because a farmer describes a part in their own words, and a salesperson who has done the job for fifteen years knows which one they mean.</p>
+          <p class="body-2">For the orders we also work out how much time you can win back. Say the automation handles three out of four, and someone still needs a minute to check each order. Of the 56&nbsp;hours, you then get 35 back:</p>
+          <p class="art-calc">315 orders × 8 minutes − 420 orders × 1 minute = 35 hours a month</p>
+          <p class="body-2">If an hour of work costs you 60&nbsp;PLN, that adds up to about 25,000&nbsp;PLN a year. You can work out what all your manual work costs in the <a href="{{ROOT}}en/#calculator">calculator on our homepage</a>.</p>
+          <p class="body-2">In the summary we map out the order process step by step. You then know what the automation will take over, what stays with people, what the rollout will cost and how long it will take. We also agree how you will tell that it works, for example by how many orders out of a hundred go through without corrections.</p>
+          <p class="body-2">We have already done order entry from emails at the printing company Eticod, and it has been running there since March 2026. <a href="{{ROOT}}en/blog/email-orders-into-erp/">We described it step by step</a>.</p>
+
+          <aside class="art-cta" id="rozmowa" aria-label="Free consultation">
+            <p class="art-cta-title">Tell us about one process.</p>
+            <p class="art-cta-text">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a free consultation</a>
+          </aside>
+
+          <h2 id="dlaczego-warto">Why it is worth doing an audit</h2>
+          <ul class="art-list body-2">
+            <li><b>You will know where to start.</b> People start by showing you whatever annoys them most. Once you count, it may turn out that more hours go missing somewhere else.</li>
+            <li><b>You will know the price before you sign a bigger contract.</b> After the audit we tell you what the rollout costs and after how many months it should pay back. If it will not, we tell you straight.</li>
+            <li><b>You will see what depends on one person.</b> Along the way you learn what nobody else can do and what will stop when that person goes on holiday.</li>
+            <li><b>The summary is yours.</b> You can order the rollout from us, take the summary to another company or do it all yourselves.</li>
+          </ul>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>Start with one automation.</b> It is tempting to do everything at once. It is better to spend a month checking that the first one works, and only then take on the next.</p>
+          </aside>
+
+          <h2 id="kiedy-nie">When an audit is not worth the money</h2>
+          <p class="body-2">Do not order an audit if what you want to automate happens a few times a week. It will be cheaper to keep doing it by hand.</p>
+          <p class="body-2">Wait too if you are replacing your main system in a few months, because after the change everything would have to be counted again. And sometimes off-the-shelf software is enough and no audit is needed. If we see that on the first call, we will tell you straight away.</p>
+
+          <h2 id="koszt">What a process audit costs</h2>
+          <p class="body-2">The audit costs 2,500&nbsp;PLN net. If we need to see how paperwork moves around a warehouse or a shop floor, we come to you and agree the price separately. If you order a rollout from us within six months of the summary, we take 2,500&nbsp;PLN net off its price.</p>
+          <p class="body-2">A rollout costs from 5,000&nbsp;PLN net and takes three to seven weeks. <a href="{{ROOT}}en/#pricing">The prices for rollout and care are on the homepage</a>. Before you order an audit, <a href="{{ROOT}}en/contact/">book half an hour with us</a>. It costs you nothing.</p>
+
+          <h2 id="pytania">Frequently asked questions</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Why do you charge for the audit?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Because for two days we talk to the people who do the work and measure how long it takes them. The half-hour call is free. It is enough for us to get to know each other, but not enough to measure anything.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Do we have to order a rollout after the audit?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">No. You pay for the audit, you get the summary, and you decide what happens next.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Who in our company needs to be involved?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">At the start the managing director and the managers, then the people who do the work every day. Someone from IT helps too. The managing director, or someone who can decide on a rollout, has to attend the summary meeting.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Is a process audit the same as an AI audit?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">In our case, yes. For each process we check whether AI would help or whether rule-based automation is enough. We do not check whether your company complies with the EU's AI Act. Examples from our rollouts are in the post <a href="{{ROOT}}en/blog/ai-automation/">AI automation for business</a>.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Do you run audits in manufacturing companies?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes. We look at what reaches the office, such as orders and complaints. We do not touch machines or production lines. There is more in the post <a href="{{ROOT}}en/blog/manufacturing-process-automation/">Manufacturing process automation for small and mid-sized companies</a>.</div>
+            </details>
+          </div>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <svg width="380" height="66" viewBox="0 0 380 66" fill="none" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet" style="opacity: .9; max-width: 100%; height: auto;" aria-hidden="true">
+          <path d="M 62,33 H 168" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <path d="M 212,33 H 318" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <circle class="flow-orb" r="3.5" fill="#5FE9D7" opacity="0">
+            <set attributeName="opacity" to="0.95" begin="0.4s"></set><animateMotion dur="4.2s" begin="0.4s" repeatCount="indefinite" path="M 62,33 H 318"></animateMotion>
+          </circle>
+          <circle cx="190" cy="33" r="24" stroke="#2DD4BF" stroke-width="1" fill="none">
+            <animate attributeName="r" from="24" to="40" dur="2.8s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2.8s" repeatCount="indefinite"></animate>
+          </circle>
+          <rect x="28" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <rect x="36" y="26" width="18" height="14" rx="2.5" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></rect>
+          <path d="M 37,28 L 45,35 L 53,28" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></path>
+          <rect x="168" y="11" width="44" height="44" rx="12" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.2"></rect>
+          <path d="M 190,19 L 193.2,29.8 204,33 193.2,36.2 190,47 186.8,36.2 176,33 186.8,29.8 Z" fill="#2DD4BF" opacity="0.9"></path>
+          <rect x="318" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <path d="M 328,33 l 4.5,4.5 9,-9.5" stroke="#2DD4BF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <h2 id="cta-h">Tell us about one process.</h2>
+        <p class="lead" style="max-width: 580px;">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a free consultation</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>

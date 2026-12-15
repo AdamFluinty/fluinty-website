@@ -1,0 +1,454 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak we wpisie o Eticodzie) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-quote { border-left: 3px solid var(--teal); padding: 6px 0 6px 28px; margin-block: 4px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.35; color: var(--text); }
+    [data-post] .art-short { background: var(--mint); border: 1px solid rgba(0,196,180,.35); border-radius: 12px; padding: 18px 22px; }
+    [data-post] .art-short p { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+  </style>
+
+  <style>
+    /* wzory do skopiowania */
+    .wzor { position: relative; background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 18px; }
+    .wzor-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .wzor-h p { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+    .wzor pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: var(--body); font-size: 15.5px; line-height: 1.65; color: var(--text); }
+    .wzor pre b { background: rgba(0,196,180,.16); color: var(--teal-text); font-weight: 600; border-radius: 4px; padding: 0 4px; }
+    .copy-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--white); font: 600 13px/1 var(--body); color: var(--teal-text); cursor: pointer; }
+    .copy-btn:hover { border-color: rgba(0,196,180,.6); }
+    .copy-btn[data-done] { color: var(--white); background: var(--teal-text); border-color: var(--teal-text); }
+
+    /* os czasu niezaplaconej faktury */
+    .tl { background: var(--gray); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.4vw, 26px); }
+    .tl ol { position: relative; display: grid; gap: 0; }
+    .tl ol::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: #E2E8F0; }
+    .tl ol::after { content: ""; position: absolute; left: 15px; top: 8px; width: 2px; height: calc(100% - 16px); background: linear-gradient(#00C4B4, #0B3D70); transform-origin: top; }
+    .tl li { position: relative; display: grid; grid-template-columns: 32px 74px 1fr; gap: 12px; align-items: start; padding: 10px 0; }
+    .tl .dot { width: 14px; height: 14px; margin: 4px 0 0 9px; border-radius: 50%; background: var(--white); border: 3px solid #00C4B4; position: relative; z-index: 1; }
+    .tl li.hum .dot { border-color: #0B3D70; background: #0B3D70; }
+    .tl .day { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--teal-text); padding-top: 2px; }
+    .tl li.hum .day { color: var(--secondary, #0B3D70); }
+    .tl .what { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+    .tl .what b { color: var(--text); }
+    .tl .who { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 11px; padding: 1px 7px; border-radius: 6px; background: var(--mint); color: var(--teal-text); vertical-align: 1px; }
+    .tl li.hum .who { background: #E6EDF5; color: #0B3D70; }
+    .tl figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+    .tl.play ol::after { animation: tlGrow 2.6s cubic-bezier(.3,.6,.3,1) both; }
+    .tl.play li { animation: tlIn .5s ease both; animation-delay: calc(var(--i) * 330ms); }
+    @keyframes tlGrow { from { transform: scaleY(0); } to { transform: none; } }
+    @keyframes tlIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .tl.play ol::after, .tl.play li { animation: none; } }
+    @media (max-width: 480px) { .tl li { grid-template-columns: 32px 1fr; } .tl .day { grid-column: 2; } .tl .what { grid-column: 2; } }
+
+    .art-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .art-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+    .art-table th, .art-table td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+    .art-table thead th { background: var(--gray); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); font-weight: 600; }
+    .art-table tbody tr:last-child td { border-bottom: 0; }
+    .art-table td { color: var(--text-2); }
+    [data-post] .art { min-width: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Payment reminders and demands for payment in Poland: templates and the order of steps, without losing the customer",
+    "description": "Templates for a payment reminder, a chaser and a pre-court demand for payment under Polish law. The order of steps from the first text message to court, and what AI can take over in B2B collections.",
+    "inLanguage": "en",
+    "datePublished": "2026-10-04",
+    "dateModified": "2026-10-04",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/payment-reminders/",
+    "author": { "@type": "Person", "name": "Patryk Bielecki", "url": "https://fluinty.pl/zespol/patryk-bielecki/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://fluinty.pl/en/blog/" },
+      { "@type": "ListItem", "position": 2, "name": "Demand for payment and payment reminders", "item": "https://fluinty.pl/en/blog/payment-reminders/" }
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Receivables</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">Payment reminders and demands for payment in Poland: templates and the order of steps, without losing the customer</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/patryk-bielecki.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);">Patryk Bielecki &middot; 11 min read &middot; <time datetime="2026-10-04">4 October 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">In our experience, an unpaid invoice is rarely a job for a debt collector. More often
+          someone forgot about it, the transfer got stuck with the customer's accountant, or the invoice reached the
+          wrong person. Reminders that are set up well sort these cases out without a single phone call and without
+          damaging the relationship. Below you will find the order of steps, templates ready to copy, and what AI
+          can take over in collecting receivables. The article describes Polish law.</p>
+        <div class="art-short stack-s" style="max-width: 800px;">
+          <p class="eyebrow">In short</p>
+          <p>Start with a polite reminder before the due date, then send a chaser, and send the pre-court demand for payment only when the customer stays silent. In transactions between businesses, once a payment is late you are owed
+            interest and compensation of 40, 70 or 100 euro. A system can send the reminders, watch for payments and read replies, but leave the pre-court demand and the decision to go to court to a person.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Table of contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this article</p>
+          <ol>
+            <li><a href="#dlaczego">Why customers do not pay</a></li>
+            <li><a href="#kolejnosc">The order of steps</a></li>
+            <li><a href="#wzory">Templates to copy</a></li>
+            <li><a href="#wezwanie">What a demand for payment must contain</a></li>
+            <li><a href="#ai">Collections with the help of AI</a></li>
+            <li><a href="#terminy">Deadlines worth remembering</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p class="small" style="border-top: 1px solid var(--line); padding-top: 16px; color: var(--text-3);">The rules described here are as of 4 October 2026.</p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="dlaczego">Why customers do not pay on time</h2>
+          <p class="body-2">Between businesses, an invoice more often gets stuck on something simpler than a lack of money. The invoice sits in the inbox of someone who is on holiday. The customer is waiting
+            for a manager's approval. The transfer has been prepared, but nobody has authorised it. The invoice has a mistake and the customer
+            is waiting for a correction, but has not told anyone.</p>
+          <p class="body-2">That's why we start with gentle reminders and don't accuse anyone. We assume it is an
+            oversight, and we make it easy for the customer to pay or to tell us what is wrong. We keep the sharper
+            tone for the point where the customer stays silent despite several messages.</p>
+
+          <h2 id="kolejnosc">The order of steps: from reminder to court</h2>
+          <p class="body-2">This is what the sequence we set up in FluintyDebt can look like. The days are examples. Each
+            company sets them to suit itself, because you chase a regular customer on a 30-day term differently from a
+            one-off job.</p>
+
+          <figure class="tl" data-tl>
+            <ol aria-label="Example sequence of reminders for an unpaid invoice">
+              <li style="--i: 0;"><span class="dot" aria-hidden="true"></span><span class="day">−3 days</span><p class="what"><b>Reminder before the due date.</b> The system sends a short email with the invoice number and the amount. <span class="who">system</span></p></li>
+              <li style="--i: 1;"><span class="dot" aria-hidden="true"></span><span class="day">+1 day</span><p class="what"><b>Polite reminder.</b> The system sends a text message or an email and says nothing about consequences. <span class="who">system</span></p></li>
+              <li style="--i: 2;"><span class="dot" aria-hidden="true"></span><span class="day">+7 days</span><p class="what"><b>Second reminder.</b> The system words it differently from the last one and asks whether anything is blocking the payment. <span class="who">system</span></p></li>
+              <li style="--i: 3;"><span class="dot" aria-hidden="true"></span><span class="day">+14 days</span><p class="what"><b>Chaser.</b> The system sends a firm email with a payment deadline and a mention of interest. <span class="who">system</span></p></li>
+              <li style="--i: 4;"><span class="dot" aria-hidden="true"></span><span class="day">+21 days</span><p class="what"><b>The case goes to a person.</b> The person gets the whole contact history: what was sent and what the customer replied. <span class="who">person</span></p></li>
+              <li class="hum" style="--i: 5;"><span class="dot" aria-hidden="true"></span><span class="day">+30 days</span><p class="what"><b>Pre-court demand for payment.</b> The system prepares it, a person approves and sends it. <span class="who">person</span></p></li>
+              <li class="hum" style="--i: 6;"><span class="dot" aria-hidden="true"></span><span class="day">+60 days</span><p class="what"><b>Debtor register or court.</b> The company makes the decision. <span class="who">person</span></p></li>
+            </ol>
+            <figcaption>The system runs the teal steps, and the navy ones belong to a person. Days are counted from the payment due date and are examples.</figcaption>
+          </figure>
+
+          <p class="body-2">In every sequence like this we keep to two rules. The first: the same text does not go
+            to the same person twice. When a customer gets the same text for the third time, they take it for spam
+            and stop reading. The second: after every reply from the customer, the system pauses the reminders until someone has read it. Nothing damages a relationship
+            like a chaser sent the day after the customer wrote that they would pay on Friday.</p>
+
+          <h2 id="wzory">Templates for a payment reminder and a demand for payment</h2>
+          <p class="body-2">We give four templates, from the mildest to the sharpest. Replace the bold fields with your
+            own details. You can copy the text with the button.</p>
+
+          <h3 id="wzor-przed">1. Reminder before the payment due date</h3>
+          <div class="wzor">
+            <div class="wzor-h"><p>Email, 3 days before the due date</p><button type="button" class="copy-btn" data-copy hidden>Copy</button></div>
+            <pre>Subject: Invoice <b>FV 2026/10/114</b>, payment due <b>15 October 2026</b>
+
+Hello,
+
+This is a reminder that the payment deadline for invoice <b>FV 2026/10/114</b> for <b>4,305.00 PLN</b> falls on <b>15 October</b>. Account number: <b>00 0000 0000 0000 0000 0000 0000</b>.
+
+If the invoice has already been paid, please ignore this message.
+
+Kind regards
+<b>First name Surname, Company</b></pre>
+          </div>
+
+          <h3 id="wzor-uprzejme">2. Polite reminder after the due date</h3>
+          <div class="wzor">
+            <div class="wzor-h"><p>Text message, the day after the due date</p><button type="button" class="copy-btn" data-copy hidden>Copy</button></div>
+            <pre>Hello, yesterday was the payment deadline for invoice <b>FV 2026/10/114</b> for <b>4,305.00 PLN</b>. If the transfer has already gone out, thank you. If something is wrong with the invoice, please reply. <b>Company</b></pre>
+          </div>
+
+          <h3 id="wzor-ponaglenie">3. Chaser</h3>
+          <div class="wzor">
+            <div class="wzor-h"><p>Email, about 14 days after the due date</p><button type="button" class="copy-btn" data-copy hidden>Copy</button></div>
+            <pre>Subject: Overdue payment for invoice <b>FV 2026/10/114</b>
+
+Hello,
+
+We have not received payment for invoice <b>FV 2026/10/114</b> of <b>1 October 2026</b> for <b>4,305.00 PLN</b>. The payment deadline passed on <b>15 October 2026</b>.
+
+Please pay by <b>5 November 2026</b> into account <b>00 0000 0000 0000 0000 0000 0000</b>. We are charging interest for late payment in commercial transactions on the overdue amount.
+
+If the payment will be late, or something is stopping you from making it, please send a short reply. We will gladly agree a date.
+
+Yours sincerely
+<b>First name Surname, Company</b></pre>
+          </div>
+
+          <h3 id="wzor-przedsadowe">4. Pre-court demand for payment</h3>
+          <div class="wzor">
+            <div class="wzor-h"><p>Registered letter or email, with a person's approval</p><button type="button" class="copy-btn" data-copy hidden>Copy</button></div>
+            <pre><b>Place, date</b>
+
+<b>Creditor name, address, tax ID (NIP)</b>
+<b>Debtor name, address, tax ID (NIP)</b>
+
+PRE-COURT DEMAND FOR PAYMENT
+
+Acting on behalf of <b>Creditor name</b>, I demand payment of <b>4,305.00 PLN</b> under invoice <b>FV 2026/10/114</b> of <b>1 October 2026</b>, whose payment deadline passed on <b>15 October 2026</b>, together with statutory interest for late payment in commercial transactions calculated from <b>16 October 2026</b> until the day of payment, and compensation for the costs of debt recovery of <b>40 euro</b>, converted into zloty in accordance with Article 10 of the Act on Counteracting Excessive Delays in Commercial Transactions.
+
+Please pay the amount within 7 days of receiving this demand into account <b>00 0000 0000 0000 0000 0000 0000</b>.
+
+If payment is not made, the matter will be referred to court, which will expose <b>Debtor name</b> to additional costs of the proceedings. I also give notice of my intention to pass information about the overdue amount to the business information bureau <b>name of the bureau, address</b> one month after this demand is sent.
+
+<b>Signature</b></pre>
+          </div>
+          <p class="body-2">Choose the amount of compensation to match the value of the invoice, using the table below. If you do not plan
+            to make an entry in a debtor register, delete the sentence about the business information bureau.</p>
+
+          <aside class="art-cta" id="rozmowa" aria-label="FluintyDebt demo">
+            <p class="art-cta-title">See FluintyDebt on your own invoices.</p>
+            <p class="art-cta-text">In 30 minutes we will show you what the system does with your overdue invoices. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a demo</a>
+          </aside>
+
+          <h2 id="wezwanie">What a pre-court demand for payment must contain</h2>
+          <p class="body-2">The law does not prescribe a single template, but a good demand has several fixed elements: the
+            details of the creditor and the debtor, the invoice number and date, the amount, the payment deadline and
+            account number, a statement about interest and compensation, and notice of the next steps. It matters
+            before a court too: in the statement of claim you have to say whether the parties tried to settle the
+            dispute out of court.</p>
+
+          <h3 id="rekompensata">Compensation for the costs of debt recovery</h3>
+          <p class="body-2">In transactions between businesses, the creditor is owed a fixed compensation, without having to
+            prove how much they actually spent recovering the money (Article 10 of the Act of 8 March 2013 on
+            Counteracting Excessive Delays in Commercial Transactions). The amount depends on the value of the invoice:</p>
+          <div class="art-table-wrap">
+            <table class="art-table">
+              <caption class="vh">Amount of compensation for the costs of debt recovery</caption>
+              <thead><tr><th scope="col">Value of the receivable</th><th scope="col">Compensation</th></tr></thead>
+              <tbody>
+                <tr><td>up to 5,000&nbsp;PLN</td><td>40 euro</td></tr>
+                <tr><td>over 5,000&nbsp;PLN and under 50,000&nbsp;PLN</td><td>70 euro</td></tr>
+                <tr><td>50,000&nbsp;PLN or more</td><td>100 euro</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="body-2">The euro is converted into zloty at the average National Bank of Poland (NBP) exchange rate from the last working day of the month
+            before the month in which the payment fell due. On top of that comes statutory interest for late payment in commercial transactions. The Minister of Finance announces the current rate, and
+            when the debtor is not a public body, it is the NBP reference rate plus 10 percentage points.</p>
+
+          <h3 id="big">Entry in a debtor register</h3>
+          <p class="body-2">A company can be entered with a business information bureau, such as BIG InfoMonitor, KRD or ERIF, if its debt to a business is at least 500 PLN and is overdue by at least 30 days. At least a month before you pass the information on, you must send the debtor a demand for payment that warns of the planned entry, by registered letter or by hand. That
+            is the reason for the last sentence in the template above.</p>
+
+          <h2 id="ai">Collections with the help of AI: what AI can take over and what it should not</h2>
+          <p class="body-2">Most of the work in soft collections is keeping watch. Someone has to check every day which
+            invoices are past their due date, whether payments have come in, who has already been reminded and what the customer replied. A well-built system does this part better than a person with a spreadsheet, because it does not forget and does not put it off until tomorrow.</p>
+          <ul class="art-list body-2">
+            <li><b>It sees every invoice straight away.</b> Since KSeF (Poland's national e-invoicing system) came in, sales invoices are in the system
+              in a structured form, so the system sees them the moment they are issued. We wrote about this
+              in the post on <a href="{{ROOT}}en/blog/receiving-invoices-in-ksef/">receiving invoices in KSeF</a>.</li>
+            <li><b>It matches payments.</b> It links the bank statement to invoices by number and amount. If it can't match a part payment, or one payment covering several invoices, with certainty, it passes it to a person.</li>
+            <li><b>It words each message a little differently.</b> A language model composes the next message, taking
+              into account what has already been sent and how the customer reacted before, within the templates you have approved.</li>
+            <li><b>It reads replies.</b> It recognises whether the customer is promising payment, reporting a mistake in the invoice, asking
+              to pay in instalments, or writing something that needs an answer from a person, and pauses the reminders when needed.</li>
+            <li><b>Phone calls are the next step.</b> Voice agents can already hold a simple payment reminder call and record what the customer promised. We are working on this in FluintyDebt.</li>
+          </ul>
+          <p class="body-2">The system reminds, keeps watch and sorts, and the decisions stay
+            in the company: the pre-court demand, payment in instalments, an entry in the register, a claim in court. These are the moments when
+            the customer should be talking to a person who knows the history of the relationship.</p>
+          <blockquote class="art-quote">The system reminds and keeps watch. A pre-court demand and going to court are always a person's decision.</blockquote>
+
+          <h3 id="wyniki">The results</h3>
+          <p class="body-2">At one FluintyDebt client, at a client we cannot name, cash flow
+            improved by 24%. We use the system ourselves too. The tone is not harsher at all. It's just that no invoice sits waiting until someone finds time to chase it.</p>
+          <p class="body-2">There is a difference in cost too. A collection agency takes a percentage of every zloty
+            recovered and talks to your customer in its own name. With FluintyDebt you pay a fixed subscription,
+            the messages go out from your domain, and you approve every template before launch. Your customer gets
+            messages from you, as before.</p>
+
+          <h2 id="terminy">Deadlines worth remembering</h2>
+          <ul class="art-list body-2">
+            <li><b>Limitation period.</b> Claims connected with running a business expire after 3 years,
+              and claims for the sale of goods by a business after 2 years (Articles 118 and 554 of the Civil Code).
+              A limitation period of 2 years or more ends on the last day of the
+              calendar year.</li>
+            <li><b>Debtor register.</b> An entry is possible at least 30 days after the payment due date and at least a month after the demand with the warning has been sent.</li>
+            <li><b>Bad debt relief in VAT.</b> If an invoice is not paid within 90 days of the payment
+              due date, you can recover the VAT on that invoice. Agree the details and conditions with your accountant.</li>
+          </ul>
+
+          <h2 id="pytania">Frequently asked questions about reminders and demands for payment</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>What is the difference between a payment reminder and a demand for payment?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">A reminder is polite and assumes an oversight. A demand for payment, especially a
+                pre-court one, is a formal request with a payment deadline and notice of the next steps. You send it
+                when the reminders have not worked.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Can a demand for payment be sent by email?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes, an email is enough as an attempt to settle the matter out of court. If you later
+                want to enter the debtor with a business information bureau, the demand with the warning of the entry has to be sent
+                by registered letter or delivered in person.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>How much is the compensation for late payment?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">The compensation is 40 euro for a receivable up to 5,000 PLN, 70 euro for over 5,000 PLN and under 50,000 PLN,
+                and 100 euro from 50,000 PLN. It is owed in commercial transactions between businesses, without having to
+                prove the costs.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>How long should I wait before sending a pre-court demand for payment?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">The law does not specify this. Most often it goes out after several reminders and a chaser,
+                about 30 days after the due date. If the customer does not answer any message from the start, you can
+                send it earlier.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Can AI run collections on its own?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">It can run soft collections: reminders, watching for payments, reading customers'
+                replies. The pre-court demand, a settlement, an entry in the register and a claim in court should stay a
+                person's decision.</div>
+            </details>
+          </div>
+
+          <p class="small" style="color: var(--text-3);">The rules described here are as of 4 October 2026. This article is for information only and is not legal advice. For a specific case, consult a lawyer.</p>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      // przycisk Kopiuj: bez Clipboard API zostaje schowany, tekst da sie zaznaczyc recznie
+      if (navigator.clipboard) {
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.hidden = false;
+          btn.addEventListener('click', function () {
+            var text = btn.closest('.wzor').querySelector('pre').innerText;
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = 'Copied';
+              btn.setAttribute('data-done', '');
+              setTimeout(function () { btn.textContent = 'Copy'; btn.removeAttribute('data-done'); }, 2000);
+            });
+          });
+        });
+      }
+      // os czasu gra, kiedy wjedzie na ekran
+      var tl = document.querySelector('[data-tl]');
+      if (tl && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (e) {
+          if (e[0].isIntersecting) { tl.classList.add('play'); io.disconnect(); }
+        }, { threshold: 0.3 });
+        io.observe(tl);
+      }
+    })();
+  </script>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <h2 id="cta-h">See FluintyDebt on your own invoices.</h2>
+        <p class="lead" style="max-width: 580px;">In 30 minutes we will show you what the system does with your overdue invoices.
+          The call is free and there's no obligation.</p>
+        <div class="btn-row" style="justify-content: center;">
+          <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a demo</a>
+          <a class="btn btn-ghost" href="{{ROOT}}en/products/fluintydebt/" style="color: var(--white); border-color: rgba(255,255,255,.3);">See FluintyDebt</a>
+        </div>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>

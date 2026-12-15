@@ -1,0 +1,378 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak we wpisie o Eticodzie) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-quote { border-left: 3px solid var(--teal); padding: 6px 0 6px 28px; margin-block: 4px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.35; color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What is RPA? An example with orders that someone retypes into an old system",
+    "description": "RPA (Robotic Process Automation) is software that operates other programs the way an employee would. We show how it works at a label printer in Katowice and what it costs.",
+    "inLanguage": "en",
+    "datePublished": "2026-11-06",
+    "dateModified": "2026-11-06",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/what-is-rpa/",
+    "author": { "@type": "Person", "name": "Patryk Bielecki", "url": "https://fluinty.pl/zespol/patryk-bielecki/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Can I build a robot myself in Power Automate for desktop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, if the task is simple: the data is already in a spreadsheet and has to be moved into a single program. It gets harder when the data first has to be pulled out of emails and PDFs, when the robot has to run on its own at any hour, or when someone has to fix it after a program update." } },
+      { "@type": "Question", "name": "Does RPA work with a program installed on a computer?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. RPA tools work with programs installed on a computer as well as with systems opened in a browser. A browser system is usually easier, because the robot has more elements on the page it can reliably find." } },
+      { "@type": "Question", "name": "Will an RPA robot replace an employee?", "acceptedAnswer": { "@type": "Answer", "text": "The robot takes over a task: retyping and pasting data. The person stays in charge of decisions and exceptions, meaning the cases the robot was not sure about." } }
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Guide</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">What is RPA? An example with orders that someone retypes into an old system</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/patryk-bielecki.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);">Patryk Bielecki &middot; 6 min read &middot; <time datetime="2026-11-06">6 November 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">RPA is software that works in a company's systems the way a person at a
+          keyboard does: it logs in, types data into fields and clicks “Save”. This article explains how it works and
+          what it is good for. We also say what we think of it after our own rollouts. In short: the robot is the
+          smallest part of a project, we build one only when a system cannot be connected any other way, and we
+          name the cost of keeping it running before you sign anything.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Table of contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this article</p>
+          <ol>
+            <li><a href="#co-to-jest-rpa">What RPA is</a></li>
+            <li><a href="#jak-dziala">How an RPA robot works</a></li>
+            <li><a href="#przyklad">Example: orders from emails</a></li>
+            <li><a href="#do-czego">What RPA is good for</a></li>
+            <li><a href="#plan-b">Connection first, robot second</a></li>
+            <li><a href="#zawodzi">Where RPA fails</a></li>
+            <li><a href="#rpa-a-ai">RPA and artificial intelligence</a></li>
+            <li><a href="#narzedzia">Tools, including free ones</a></li>
+            <li><a href="#bezpieczenstwo">Security</a></li>
+            <li><a href="#koszt">What it costs and how long it takes</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="{{ROOT}}en/#calculator">Work out what manual work costs you
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="co-to-jest-rpa">What RPA is</h2>
+          <p class="body-2"><b>RPA</b> (<i>Robotic Process Automation</i>) is software that carries out the same steps
+            in other programs as an employee would. It clicks buttons, copies data from one window to another,
+            downloads files and fills in forms. It follows a fixed set of instructions and does the same thing, in
+            the same order, every time. The word “robot” is only a figure of speech. There is no machine involved.</p>
+          <p class="body-2">The robot uses the same screen as a person. That is why it can work with a program that
+            cannot be connected to anything, because the vendor never planned for exchanging data with other
+            systems. In Polish companies this is common, especially with older sales and warehouse software.</p>
+          <p class="body-2">If you are looking for the ZUS RPA report, that is a different matter. The abbreviation is
+            the same, but it refers to a document filed with ZUS, Poland's social insurance institution. You will
+            find the description and deadlines on the
+            <a href="https://www.zus.pl/-/raport-zus-rpa" rel="noopener">ZUS website</a>.</p>
+
+          <h2 id="jak-dziala">How an RPA robot works</h2>
+          <p class="body-2">The robot receives data in an organised form, for example a row in a spreadsheet, and
+            instructions on what to do with it. Entering an order into a system can look like this:</p>
+          <ul class="art-list body-2">
+            <li>it logs into the system with a separate account,</li>
+            <li>it opens the new order screen and picks the customer from a list,</li>
+            <li>it types in the line items, quantities and dates, field by field,</li>
+            <li>it saves the order and checks that the system accepted it,</li>
+            <li>it writes to a log what it did, with the order number and a link to the source.</li>
+          </ul>
+          <p class="body-2">Robots work in one of two ways. An employee starts the first kind when they need it, for
+            example with a button at the end of the day. The second kind runs on its own on a server: every few
+            minutes it checks whether anything new has arrived and gets to work without anyone involved. In a small
+            company the second kind usually works better, because nobody has to remember to switch it on.</p>
+
+          <h2 id="przyklad">Example: orders from emails at a label printer</h2>
+          <p class="body-2">Eticod is a label printing company from Katowice. Orders arrive by email, in the message
+            body or as a PDF attachment. The program in which the company keeps its orders does not accept data from
+            outside. So an employee retyped every order by hand, and one took 20 to 25&nbsp;minutes.</p>
+          <p class="body-2">Today the process has three parts:</p>
+          <ul class="art-list body-2">
+            <li><b>Reading.</b> An AI agent reads the email, and the attachment goes to Google Drive and to text recognition. Both lanes end in one spreadsheet, which is a queue and a log at the same time.</li>
+            <li><b>Checking.</b> Before anything reaches the system, we check that all the fields are there:
+              customer, line items, quantities, deadlines. If something is missing, the order goes back to a
+              person with a note saying which field could not be read.</li>
+            <li><b>Entry.</b> Only here does the RPA robot work. It logs into the system in a browser and enters the
+              order click by click, the way the employee used to.</li>
+          </ul>
+          <p class="body-2">With 300 to 500 orders a month, the team saves around 160 hours this way, by our
+            calculation. Since the start in March 2026, not a single incorrect entry has reached the system. We
+            describe the whole flow in the post <a href="{{ROOT}}en/blog/email-orders-into-erp/">Email orders into an ERP with no API</a> and on the <a href="{{ROOT}}en/case-studies/eticod/">Eticod case study page</a>.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>The robot is the smallest part of the project.</b> Companies often start by asking
+              which RPA tool to buy. At Eticod most of the work went into reading emails and PDFs, which every
+              customer sends in their own way, and into checking that an order is complete. The entry into the
+              system itself was the simplest part. If the data arrives in a mess, an RPA robot can do very little,
+              because it gets nothing it could type in.</p>
+          </aside>
+
+          <aside class="art-cta" id="rozmowa" aria-label="Free consultation">
+            <p class="art-cta-title">Tell us about one process.</p>
+            <p class="art-cta-text">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a free consultation</a>
+          </aside>
+
+          <h2 id="do-czego">What RPA is good for</h2>
+          <p class="body-2">A robot works well on tasks that fit on one sheet of paper and where nobody says “it
+            depends”. Most often these are:</p>
+          <ul class="art-list body-2">
+            <li>entering orders, invoices or work orders into a program that cannot be connected to anything,</li>
+            <li>moving data between two programs that do not talk to each other,</li>
+            <li>downloading reports and documents from portals, for example from suppliers or carriers,</li>
+            <li>creating customer and product records from a spreadsheet.</li>
+          </ul>
+          <p class="body-2">How often the task repeats matters too. If it happens a few times a month, a robot will
+            not pay for itself. If it happens every day, it usually pays back quickly. We explain how to work it out
+            in the guide <a href="{{ROOT}}en/blog/business-automation/">Business automation for small and mid-sized companies</a>.</p>
+
+          <h2 id="plan-b">Connection first, robot second</h2>
+          <p class="body-2">Many programs can be connected to others directly, through what is called an API. Data then
+            passes from one system to the other without clicking through windows. Such a connection is faster and
+            does not break when the vendor changes how the program looks.</p>
+          <p class="body-2">In popular Polish systems such as Subiekt, Comarch Optima, Symfonia or enova, the options depend on the
+            version and on the modules you have bought. That is why, before we price anything, we check it on your
+            licence.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>RPA is plan B.</b> If your system can be connected directly, we tell you so and do not
+              build a robot, even when RPA is exactly what you asked about. We build a robot where there is no other
+              way, or where getting the vendor to enable one would take months. Companies that sell RPA licences
+              rarely mention this at the start of the conversation.</p>
+          </aside>
+
+          <h2 id="zawodzi">Where RPA fails</h2>
+          <p class="body-2">The first weakness of RPA is that the robot depends on what the screen looks like. When the
+            vendor moves a button, renames a field or adds a pop-up message, the robot can get stuck where a person
+            would not even blink. Sessions that expire and a system that is not responding cause trouble too. After
+            a failed attempt, our robots retry the operation, and if it still does not work, they stop and let us
+            know. The order is not lost. It waits in the queue until we fix the instructions.</p>
+          <p class="body-2">The second weakness: a robot does not read. It cannot pull data out of an email written in
+            someone's own words or out of a crooked scan of an invoice. It needs data that someone or something has
+            already put in order.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>The fact that a robot stops easily has to be priced in before you sign.</b> Any change
+              to the screen can halt it, so when we quote, we ask how often the vendor releases updates and say right
+              away what care costs. With RPA, care matters more than with an API connection, because someone has
+              to fix the instructions when the screen changes. We would rather say this on the first call than
+              explain ourselves after the first update.</p>
+          </aside>
+
+          <h2 id="rpa-a-ai">RPA and artificial intelligence</h2>
+          <p class="body-2">An RPA robot carries out instructions and understands nothing. An AI agent, meaning a
+            program with a language model, can read an email, a PDF or a photo and pull out what the rest of the
+            process needs. That's why far more tasks can be automated today than a few years ago, because the data no longer
+            has to arrive in a uniform format.</p>
+          <p class="body-2">In our projects the split is always the same: AI reads, rules check that the data is complete, the
+            robot enters the result into the system, and a person approves whatever is uncertain. A rule decides
+            whether something reaches the system, and every entry can be checked in the log. The post
+            <a href="{{ROOT}}en/blog/ai-automation/">AI automation for business</a> shows how this looks in four
+            companies.</p>
+
+          <h2 id="narzedzia">RPA tools, including free ones</h2>
+          <p class="body-2">Microsoft offers <b>Power Automate for desktop</b> at no extra charge to users of Windows 10
+            and 11. In it you can record a simple robot yourself and run it on your own computer. A robot that is
+            meant to work on its own, with nobody at the computer and on a schedule, needs a paid plan.</p>
+          <p class="body-2">There are also large platforms, such as UiPath, Automation Anywhere and Blue Prism. They
+            have their own licences and tools for managing dozens of robots at once. They were designed for large
+            corporations that have a separate team for robots.</p>
+          <p class="body-2">If there is a free tool, what would you pay us for? For what the robot itself does not
+            include: reading emails and documents, checking the data before entry, a log of every operation, and
+            someone to fix the robot when the program changes. We build this in n8n, on our server or on yours. If
+            your process is simply copying data from a spreadsheet into one program, try Power Automate yourself
+            first. It may turn out to be enough.</p>
+
+          <h2 id="bezpieczenstwo">Security: the robot has a login to your system</h2>
+          <p class="body-2">Customers usually ask about security first, and rightly so. The robot logs in with its own service account. You create the account yourselves and decide what it can access. You can
+            take that access away with one click. We sign the data processing agreement before we start.</p>
+          <p class="body-2">The robot enters data into the system only at the very end. Anything we are not sure about is
+            stopped earlier and passed to a person. Every entry has a log with a link to the source, so if
+            something goes wrong, it is easy to undo.</p>
+
+          <h2 id="koszt">What RPA costs and how long a rollout takes</h2>
+          <p class="body-2">Start with a list of tasks where someone retypes data from one place to another. For each
+            one, write down how many times a month it happens and how long it takes. You work out the cost like
+            this:</p>
+          <p class="art-calc">repetitions per month × minutes per repetition ÷ 60 × cost of an hour of work</p>
+          <p class="body-2">You can put your own numbers into the <a href="{{ROOT}}en/#calculator">calculator on our
+            homepage</a>. Set that against the cost of the rollout:</p>
+          <ul class="art-list body-2">
+            <li>The <b>process audit</b> takes about two days and costs 2,500&nbsp;PLN net. We deduct it from the rollout.</li>
+            <li>A <b>rollout</b> starts at 5,000&nbsp;PLN net and takes three to seven weeks, depending on scope.</li>
+            <li><b>Care</b> costs from 500&nbsp;PLN net per month. With RPA we recommend it, for the reasons given
+              above.</li>
+          </ul>
+          <p class="body-2">If the sums show that a robot would not pay for itself, we tell you before you sign.
+            <a href="{{ROOT}}en/#pricing">The full price list is on the homepage</a>.</p>
+
+          <h2 id="pytania">Frequently asked questions about RPA</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Can I build a robot myself in Power Automate for desktop?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes, if the task is simple: the data is already in a spreadsheet and has to be moved
+                into a single program. It gets harder when the data first has to be pulled out of emails and PDFs,
+                when the robot has to run on its own at any hour, or when someone has to fix it after a program
+                update.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Does RPA work with a program installed on a computer?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes. RPA tools work with programs installed on a computer as well as with systems
+                opened in a browser. A browser system is usually easier, because the robot has more elements on the page it can reliably find.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Will an RPA robot replace an employee?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">The robot takes over a task: retyping and pasting data. The person stays in charge of
+                decisions and exceptions, meaning the cases the robot was not sure about.</div>
+            </details>
+          </div>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <svg width="380" height="66" viewBox="0 0 380 66" fill="none" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet" style="opacity: .9; max-width: 100%; height: auto;" aria-hidden="true">
+          <path d="M 62,33 H 168" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <path d="M 212,33 H 318" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <circle class="flow-orb" r="3.5" fill="#5FE9D7" opacity="0">
+            <set attributeName="opacity" to="0.95" begin="0.4s"></set><animateMotion dur="4.2s" begin="0.4s" repeatCount="indefinite" path="M 62,33 H 318"></animateMotion>
+          </circle>
+          <circle cx="190" cy="33" r="24" stroke="#2DD4BF" stroke-width="1" fill="none">
+            <animate attributeName="r" from="24" to="40" dur="2.8s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2.8s" repeatCount="indefinite"></animate>
+          </circle>
+          <rect x="28" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <rect x="36" y="26" width="18" height="14" rx="2.5" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></rect>
+          <path d="M 37,28 L 45,35 L 53,28" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></path>
+          <rect x="168" y="11" width="44" height="44" rx="12" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.2"></rect>
+          <path d="M 190,19 L 193.2,29.8 204,33 193.2,36.2 190,47 186.8,36.2 176,33 186.8,29.8 Z" fill="#2DD4BF" opacity="0.9"></path>
+          <rect x="318" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <path d="M 328,33 l 4.5,4.5 9,-9.5" stroke="#2DD4BF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <h2 id="cta-h">Tell us about one process.</h2>
+        <p class="lead" style="max-width: 580px;">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a free consultation</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>

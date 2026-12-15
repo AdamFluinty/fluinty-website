@@ -1,0 +1,493 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak we wpisie o Eticodzie) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-quote { border-left: 3px solid var(--teal); padding: 6px 0 6px 28px; margin-block: 4px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.35; color: var(--text); }
+    [data-post] .art-short { background: var(--mint); border: 1px solid rgba(0,196,180,.35); border-radius: 12px; padding: 18px 22px; }
+    [data-post] .art-short p { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+  </style>
+
+  <style>
+    /* grafika 1: co z maila trafia do modelu */
+    .viz { background: var(--gray); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 2.4vw, 26px); }
+    .viz figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--text-3); }
+    .viz svg { width: 100%; height: auto; display: block; }
+    /* na telefonie rysunek nie zmniejsza sie ponizej 600 px, zeby napisy mialy min. 11 px; przewija sie w poziomie */
+    /* bez min-width: 0 kolumna flex rozpycha sie do szerokosci rysunku */
+    [data-post] .art { min-width: 0; }
+    .viz-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .viz-scroll svg { min-width: 600px; }
+    .viz .t { font-family: var(--mono); font-size: 13px; fill: #64748B; }
+    .viz .t-b { font-family: var(--mono); font-size: 13px; fill: #0F172A; font-weight: 600; }
+    .viz .t-h { font-family: var(--display); font-size: 15px; fill: #0F172A; font-weight: 700; }
+    .viz .t-teal { font-family: var(--mono); font-size: 13px; fill: #007A70; font-weight: 600; }
+    .viz .line { fill: #E2E8F0; }
+    .viz .hl { fill: rgba(0,196,180,.18); stroke: #00C4B4; stroke-width: 1.2; }
+    .viz .chip { fill: #00C4B4; }
+    @keyframes vzFly { 0%, 18% { transform: translate(0, 0); opacity: 0; } 24% { opacity: 1; } 62% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 70%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+    @keyframes vzPulse { 0%, 55% { opacity: 0; } 65%, 90% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes vzHl { 0%, 10% { opacity: 0; } 18%, 92% { opacity: 1; } 100% { opacity: 0; } }
+    .viz.play .fly { animation: vzFly 6s cubic-bezier(.5,.1,.3,1) infinite both; }
+    .viz.play .fly:nth-of-type(2) { animation-delay: .25s; }
+    .viz.play .fly:nth-of-type(3) { animation-delay: .5s; }
+    .viz.play .fly:nth-of-type(4) { animation-delay: .75s; }
+    .viz.play .hl { animation: vzHl 6s ease infinite both; }
+    .viz.play .ok { animation: vzPulse 6s ease infinite both; }
+    .viz .fly, .viz .ok { opacity: 0; }
+    .viz:not(.play) .fly { opacity: 0; }
+    .viz:not(.play) .ok { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { .viz.play .fly, .viz.play .hl, .viz.play .ok { animation: none; } .viz .ok, .viz .hl { opacity: 1; } }
+
+    /* grafika 2: koszt a ochrona */
+    .ladder { display: grid; gap: 10px; }
+    .ladder-row { display: grid; grid-template-columns: minmax(150px, 1.2fr) 2fr; gap: 14px; align-items: center; }
+    .ladder-name { font-size: 14.5px; line-height: 1.35; color: var(--text); font-weight: 600; }
+    .ladder-name small { display: block; font-weight: 400; color: var(--text-3); font-size: 12.5px; }
+    .ladder-bars { display: grid; gap: 5px; }
+    .bar { position: relative; height: 10px; border-radius: 6px; background: #E2E8F0; overflow: hidden; }
+    .bar > i { position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 6px; transform-origin: left; }
+    .bar-iso > i { background: #00C4B4; }
+    .bar-cost > i { background: #0B3D70; }
+    .bar-q > i { background: #94A3B8; }
+    .ladder.play .bar > i { animation: barGrow .9s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--r) * 120ms); }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .ladder.play .bar > i { animation: none; } }
+    .ladder-row.is-you { background: var(--mint); border-radius: 10px; padding: 10px 12px; margin-inline: -12px; outline: 1px dashed rgba(0,196,180,.6); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-2); margin-bottom: 14px; }
+    .legend span::before { content: ""; display: inline-block; width: 14px; height: 8px; border-radius: 4px; margin-right: 7px; vertical-align: middle; background: var(--c); }
+    @media (max-width: 560px) { .ladder-row { grid-template-columns: 1fr; gap: 6px; } }
+
+    /* tabela wariantow */
+    .art-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .art-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; min-width: 620px; }
+    .art-table th, .art-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .art-table thead th { background: var(--gray); font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-3); font-weight: 600; }
+    .art-table tbody tr:last-child td { border-bottom: 0; }
+    .art-table td:first-child { font-weight: 600; color: var(--text); }
+    .art-table td { color: var(--text-2); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Is AI safe for company data? Five options, from an API to a model in your own office",
+    "description": "Where your data goes when a company uses AI: through an API, in an EU cloud, in a hybrid setup, on a rented server or on a model in your own office. What each level of protection costs, and when extra safeguards stop paying off.",
+    "inLanguage": "en",
+    "datePublished": "2026-10-03",
+    "dateModified": "2026-12-15",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/ai-data-security/",
+    "author": { "@type": "Person", "name": "Patryk Bielecki", "url": "https://fluinty.pl/zespol/patryk-bielecki/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://fluinty.pl/en/blog/" },
+      { "@type": "ListItem", "position": 2, "name": "Data security with AI", "item": "https://fluinty.pl/en/blog/ai-data-security/" }
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Security</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">Is AI safe for company data? Five options, from an API to a model in your own office</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/patryk-bielecki.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);">Patryk Bielecki &middot; 9 min read &middot; <time datetime="2026-10-03">3 October 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">Almost every meeting with us includes this question: what happens
+          to our data when your automation uses AI? It usually comes from a company that has kept all its email
+          in Google or Microsoft 365 for years. We describe five options, from the simplest to the most isolated,
+          what each one costs, and the point at which adding more safeguards stops paying off.</p>
+        <div class="art-short stack-s" style="max-width: 800px;">
+          <p class="eyebrow">In short</p>
+          <p>AI providers state in their terms that they do not train models on data that companies send through the paid API. A data processing agreement covers that data in the same way as it covers your mailbox in the cloud. If you run a model in your own office, the data never leaves your building, but you pay many times more, and the model usually reads documents less well. For most processes in a small or mid-sized company the API is enough, as long as the model receives only the part of the document it needs.</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Table of contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this article</p>
+          <ol>
+            <li><a href="#czat-a-api">A chat in the browser and the API are two different services</a></li>
+            <li><a href="#co-trafia">What actually reaches the model</a></li>
+            <li><a href="#warianty">Five ways to protect data</a></li>
+            <li><a href="#koszt">What each level costs</a></li>
+            <li><a href="#poczta">Your email is already in the cloud</a></li>
+            <li><a href="#anonimizacja">Anonymisation and pseudonymisation</a></li>
+            <li><a href="#u-nas">How we do it</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p class="small" style="border-top: 1px solid var(--line); padding-top: 16px; color: var(--text-3);">We describe providers' terms as they stood on 3 October 2026.</p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="czat-a-api">ChatGPT in the browser and a model through the API are two different services</h2>
+          <p class="body-2">Most worries come from one misunderstanding. ChatGPT or Gemini opened
+            in a browser are consumer services. On free and personal accounts, conversations may be used to
+            improve the models, unless someone switches that off in the settings. If an employee pastes a customer contract there,
+            the worry is justified.</p>
+          <p class="body-2">The automations we build connect to models differently: through a business API, under
+            a contract with the provider. The rules there are the other way round. Providers state in their terms that they do not use data sent through the API to train models, unless the customer agrees to it themselves. They say the same about the business versions of their chat tools.</p>
+
+          <h2 id="co-trafia">What actually reaches the model</h2>
+          <p class="body-2">The second misunderstanding is about quantity. A working automation does not send the model your whole mailbox or your whole drive. It sends only the piece it needs to read: the text of one order email, one
+            invoice, one complaint. The rest is done by ordinary rules that run on our server
+            and have nothing to do with AI.</p>
+
+          <figure class="viz" data-viz>
+            <div class="viz-scroll">
+            <svg viewBox="0 0 680 300" role="img" aria-label="An order email has a dozen or so lines. The automation marks four fields: customer, item code, quantity and deadline. Only those four fields go to the AI model, and the result comes back to the sheet. The rest of the email stays with you.">
+              <rect x="10" y="10" width="300" height="280" rx="12" fill="#fff" stroke="#E2E8F0"></rect>
+              <text class="t-h" x="28" y="38">Order email</text>
+              <text class="t" x="28" y="58">from: purchasing@sample.example</text>
+              <rect class="line" x="28" y="74" width="250" height="8" rx="4"></rect>
+              <rect class="line" x="28" y="90" width="210" height="8" rx="4"></rect>
+              <rect class="hl" x="22" y="104" width="268" height="22" rx="6"></rect>
+              <text class="t-b" x="30" y="120">Customer: Example Ltd</text>
+              <rect class="line" x="28" y="136" width="230" height="8" rx="4"></rect>
+              <rect class="hl" x="22" y="150" width="268" height="22" rx="6"></rect>
+              <text class="t-b" x="30" y="166">Item code: ETK-1042</text>
+              <rect class="hl" x="22" y="178" width="268" height="22" rx="6"></rect>
+              <text class="t-b" x="30" y="194">Quantity: 12,000 pcs</text>
+              <rect class="line" x="28" y="210" width="190" height="8" rx="4"></rect>
+              <rect class="hl" x="22" y="224" width="268" height="22" rx="6"></rect>
+              <text class="t-b" x="30" y="240">Deadline: 21 Sep</text>
+              <rect class="line" x="28" y="258" width="240" height="8" rx="4"></rect>
+              <rect class="line" x="28" y="272" width="160" height="8" rx="4"></rect>
+
+              <path d="M 312,150 H 420" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"></path>
+              <rect x="420" y="96" width="120" height="108" rx="14" fill="#0B3D70"></rect>
+              <path d="M 480,122 L 484,136 498,140 484,144 480,158 476,144 462,140 476,136 Z" fill="#2DD4BF"></path>
+              <text x="480" y="182" text-anchor="middle" style="font-family: var(--mono); font-size: 13px; fill: #fff;">AI model</text>
+              <text x="480" y="196" text-anchor="middle" style="font-family: var(--mono); font-size: 11px; fill: #9FB6CC;">via API</text>
+
+              <path d="M 540,150 H 570" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 6"></path>
+              <rect x="570" y="112" width="100" height="76" rx="10" fill="#fff" stroke="#E2E8F0"></rect>
+              <text class="t-h" x="620" y="138" text-anchor="middle" style="font-size: 13px;">sheet</text>
+              <g class="ok"><text class="t-teal" x="620" y="162" text-anchor="middle">4 fields</text><text class="t-teal" x="620" y="178" text-anchor="middle">entered</text></g>
+
+              <g class="fly" style="--dx: 160px; --dy: 30px;"><rect x="270" y="108" width="14" height="14" rx="4" class="chip"></rect></g>
+              <g class="fly" style="--dx: 160px; --dy: -16px;"><rect x="270" y="154" width="14" height="14" rx="4" class="chip"></rect></g>
+              <g class="fly" style="--dx: 160px; --dy: -44px;"><rect x="270" y="182" width="14" height="14" rx="4" class="chip"></rect></g>
+              <g class="fly" style="--dx: 160px; --dy: -90px;"><rect x="270" y="228" width="14" height="14" rx="4" class="chip"></rect></g>
+            </svg>
+            </div>
+            <figcaption>Only the marked fields go to the model. The grey lines, which are the rest of the email, do not
+              leave. The company and the data are made up.</figcaption>
+          </figure>
+
+          <p class="body-2">The less data goes to the model, the less there is to protect. Where
+            rules are enough, for example working out a dispatch date or matching an invoice by its order number,
+            AI is not involved at all.</p>
+
+          <aside class="art-cta" id="rozmowa" aria-label="Free consultation">
+            <p class="art-cta-title">Let's talk about your data.</p>
+            <p class="art-cta-text">We will show you what exactly would go to the model in your process and which option pays off. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a free consultation</a>
+          </aside>
+
+          <h2 id="warianty">Five ways to protect data when you use AI</h2>
+          <p class="body-2">We have put them in order from the simplest to the most isolated. All of them are legal and all can be made GDPR-compliant. They differ in who besides you sees the data, what it costs, and how well the model reads
+            documents.</p>
+
+          <h3 id="w-api">1. A model through the provider's paid API</h3>
+          <p class="body-2">This is the most common option, and we use it too. A piece of a document goes to the model through the API and the result comes back. According to its terms, the provider does not train models on this data, but it keeps the data for a limited time to detect abuse, usually 30 to 55 days. Some companies can ask the provider not to store their data at all. The data may be processed in the USA. Such a transfer is GDPR-compliant thanks to the EU-US Data Privacy Framework, as long as the provider is certified under it, and with some providers you can pay extra to have processing done in Europe.</p>
+
+          <h3 id="w-chmura">2. A model in an EU cloud, under a business contract</h3>
+          <p class="body-2">These are the same models, run in a European region of a large cloud provider, for example in Frankfurt. This option runs under a business contract with the cloud provider. There is a data processing agreement, and the provider states in its terms that it does not train models on your data. Companies choose it when they already have a contract with a cloud provider and want everything in one place.</p>
+
+          <h3 id="w-hybryda">3. Hybrid: masking the data before it is sent</h3>
+          <p class="body-2">Before the text reaches the model, a small model running on our server finds
+            personal data in it and replaces it with placeholders: a PESEL (Polish national ID number) becomes <code>[PESEL_1]</code>, an address becomes
+            <code>[ADDRESS_2]</code>. The large model in the cloud works on text with placeholders, and when the answer comes back, the small model on our side puts the real data back in.</p>
+          <p class="body-2">This is how we built an assistant for a law firm that answers questions about the file of a criminal case
+            running to 878 pages. In the database of text fragments and in the questions to the model, we replace national ID numbers, addresses and phone numbers with placeholders. The model sees the content of the file, but not who it is about.</p>
+
+          <h3 id="w-serwer">4. An open model on a rented server in the EU</h3>
+          <p class="body-2">An open model runs on a server with a graphics card, rented just for you. The data does not pass through any AI provider. It does
+            pass through the server provider, so you need a data processing agreement with them as well. You do not buy hardware,
+            but you pay every month for a server that also runs when there are no documents to
+            read.</p>
+
+          <h3 id="w-onprem">5. A model in your own office (on-premise)</h3>
+          <p class="body-2">An open model runs on your hardware, in your server room. The data does not leave the company. This is the highest level of isolation and also the most expensive: a graphics card that can run a large open model at a usable speed costs tens of thousands of zlotys, and on top of that come electricity, cooling
+            and someone to look after it.</p>
+
+          <div class="art-table-wrap">
+            <table class="art-table">
+              <caption class="vh">Comparison of five ways to protect data when using AI</caption>
+              <thead>
+                <tr><th scope="col">Option</th><th scope="col">Who besides you sees the data</th><th scope="col">Cost</th><th scope="col">Reading quality</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1. Paid API</td><td>the model provider, for up to 30 or 55 days, with no training according to its terms</td><td>pennies per document</td><td>highest</td></tr>
+                <tr><td>2. EU cloud</td><td>the cloud provider in the EU, with no training according to its terms</td><td>similar to the API, more setup</td><td>highest</td></tr>
+                <tr><td>3. Hybrid</td><td>the model provider, but without personal data</td><td>API plus building the masking</td><td>high</td></tr>
+                <tr><td>4. Rented server</td><td>only the server provider</td><td>fixed monthly fee for a GPU server</td><td>lower on difficult documents</td></tr>
+                <tr><td>5. Model in your office</td><td>nobody</td><td>buying hardware and running it</td><td>lower on difficult documents</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="koszt">What each level of protection costs</h2>
+          <p class="body-2">The chart puts the options on the same scale. The numbers are approximate; what matters
+            is the proportions. Each step up protects the data only slightly better, and the cost can jump several times over. On top of that, the open models you can
+            run yourself cope worse with an illegible scan or an order in an unusual layout.</p>
+
+          <figure class="viz">
+            <div class="legend" aria-hidden="true">
+              <span style="--c: #00C4B4;">data isolation</span>
+              <span style="--c: #0B3D70;">cost of rollout and running</span>
+              <span style="--c: #94A3B8;">document reading quality</span>
+            </div>
+            <div class="ladder" data-ladder role="img" aria-label="Comparison of the options on a scale of 1 to 10. Paid API: isolation 6, cost 1, quality 10. EU cloud: isolation 7, cost 2, quality 10. Hybrid: isolation 8, cost 3, quality 9. Rented server: isolation 9, cost 6, quality 6. Model in your office: isolation 10, cost 10, quality 6. Email in Google or Microsoft 365 has a level of protection close to the paid API.">
+              <div class="ladder-row is-you" style="--r: 0;">
+                <p class="ladder-name">1. Paid API<small>your cloud email is here too</small></p>
+                <div class="ladder-bars"><div class="bar bar-iso"><i style="--w: 60%;"></i></div><div class="bar bar-cost"><i style="--w: 10%;"></i></div><div class="bar bar-q"><i style="--w: 100%;"></i></div></div>
+              </div>
+              <div class="ladder-row" style="--r: 1;">
+                <p class="ladder-name">2. EU cloud</p>
+                <div class="ladder-bars"><div class="bar bar-iso"><i style="--w: 70%;"></i></div><div class="bar bar-cost"><i style="--w: 20%;"></i></div><div class="bar bar-q"><i style="--w: 100%;"></i></div></div>
+              </div>
+              <div class="ladder-row" style="--r: 2;">
+                <p class="ladder-name">3. Hybrid<small>masking personal data</small></p>
+                <div class="ladder-bars"><div class="bar bar-iso"><i style="--w: 80%;"></i></div><div class="bar bar-cost"><i style="--w: 30%;"></i></div><div class="bar bar-q"><i style="--w: 90%;"></i></div></div>
+              </div>
+              <div class="ladder-row" style="--r: 3;">
+                <p class="ladder-name">4. Rented server</p>
+                <div class="ladder-bars"><div class="bar bar-iso"><i style="--w: 90%;"></i></div><div class="bar bar-cost"><i style="--w: 60%;"></i></div><div class="bar bar-q"><i style="--w: 60%;"></i></div></div>
+              </div>
+              <div class="ladder-row" style="--r: 4;">
+                <p class="ladder-name">5. Model in your office</p>
+                <div class="ladder-bars"><div class="bar bar-iso"><i style="--w: 100%;"></i></div><div class="bar bar-cost"><i style="--w: 100%;"></i></div><div class="bar bar-q"><i style="--w: 60%;"></i></div></div>
+              </div>
+            </div>
+            <figcaption>We score on a scale of 1 to 10. Option 5 scores two points higher than option 3 on isolation, and costs more than three times as much.</figcaption>
+          </figure>
+
+          <p class="body-2">A model in your own office costs more than three times as much as the hybrid option, and it protects the data only a little better. It pays off when regulations or your customer's contract expressly
+            forbid sending data outside. Worry alone is not enough reason to pay that much for it.</p>
+
+          <h2 id="poczta">Your email has been in the cloud for a long time</h2>
+          <p class="body-2">When we talk about security, we often ask where the company keeps its email. Most often
+            in Google Workspace or Microsoft 365. All correspondence with customers, all attachments, contracts
+            and invoices have sat for years on those companies' servers, under their data processing agreement. Nobody
+            worries about it, because it is a proven service with a reasonable contract.</p>
+          <blockquote class="art-quote">A mailbox with all your correspondence sits in the cloud. Our automation sends the model one email.</blockquote>
+          <p class="body-2">If an automation reads invoices with a model from the same company that stores your mailbox, it sends that company one document, on similar terms. The risk rises a little, and often hardly at all.
+            It is worth thinking about this before you spend tens of thousands of zlotys on a server meant to protect one
+            fragment of that mailbox.</p>
+          <p class="body-2">The bigger risk usually sits elsewhere. An employee pastes a contract into a personal chat,
+            a password to a system sits in a spreadsheet, a former employee still has access to the mailbox. Deal with those
+            first.</p>
+
+          <h2 id="anonimizacja">Anonymisation and pseudonymisation of data</h2>
+          <p class="body-2">These two words often get mixed up in talk about AI, and GDPR treats them very differently.
+            Anonymised data is data from which you can no longer tell who it concerns, even with the help of other
+            information. GDPR does not apply to it. Pseudonymised data is data in which names or national ID numbers have been replaced
+            with placeholders, but someone holds a key to reverse that. It is still personal data, and GDPR still applies.</p>
+          <p class="body-2">The hybrid option described above is pseudonymisation: the key to the placeholders stays with us
+            or with you. True anonymisation of company documents is hard, because a person can often be recognised
+            from context, for example from their job title and the name of the company. If someone promises you "anonymisation" of data
+            before it goes to AI, ask whether they mean pseudonymisation.</p>
+
+          <h2 id="u-nas">How we do it</h2>
+          <ul class="art-list body-2">
+            <li>Our automations run on our n8n server in Germany, in a Hetzner data centre. If you prefer, we set them up on your server.</li>
+            <li>We use only paid models through the API. We choose the model for the task and do not use one for everything.</li>
+            <li>We send the model only the piece that has to be read. Rules on our server handle the rest.</li>
+            <li>We work through a service account that has access only to the mailbox and to the system the process uses. You can take that access away from us with one click.</li>
+            <li>Every read and every entry leaves a trace in the log.</li>
+            <li>Before we start, we sign a data processing agreement.</li>
+          </ul>
+          <p class="body-2">We decide which option to use after the <a href="{{ROOT}}en/#pricing">process audit</a>, once we know
+            your documents, your systems and your contracts with customers. Sometimes it turns out that a process does not need
+            AI at all. Examples of processes we have automated are in the post
+            <a href="{{ROOT}}en/blog/business-automation/">Business automation for small and mid-sized companies</a>.</p>
+
+          <h2 id="pytania">Frequently asked questions about data security with AI</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Does ChatGPT learn from my company's data?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">According to the provider's terms, not by default through the API or in the business versions.
+                On personal and free accounts, conversations may be used to improve the models, unless you switch that off
+                in the settings.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Is using AI compliant with GDPR?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes, if the provider acts as a processor under a data processing
+                agreement, and a transfer outside Europe has a legal basis. For the paid API of the large providers, such agreements are standard.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Where does the data physically go?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Our automations run in Germany. The piece sent to the model goes to
+                the model provider, by default also to the USA. If you want all processing to stay in Europe,
+                we choose a European region or an EU cloud.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>When is it worth running a model in our own office?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">When industry regulations or contracts with your customers forbid sending data
+                outside. In other cases the hybrid option gives almost the same protection for a fraction of the
+                cost.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Can you do without AI altogether?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Often, yes. If the data arrives in a fixed format, for example invoices from KSeF (Poland's national e-invoicing system),
+                rules are enough. AI is needed where something untidy has to be read: an email,
+                a scan or a photo.</div>
+            </details>
+          </div>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // grafiki graja, kiedy wjada na ekran; bez IntersectionObserver zostaje stan koncowy
+    (function () {
+      var els = document.querySelectorAll('[data-viz], [data-ladder]');
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('play', e.isIntersecting); });
+      }, { threshold: 0.35 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <svg width="380" height="66" viewBox="0 0 380 66" fill="none" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet" style="opacity: .9; max-width: 100%; height: auto;" aria-hidden="true">
+          <path d="M 62,33 H 168" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <path d="M 212,33 H 318" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <circle class="flow-orb" r="3.5" fill="#5FE9D7" opacity="0">
+            <set attributeName="opacity" to="0.95" begin="0.4s"></set><animateMotion dur="4.2s" begin="0.4s" repeatCount="indefinite" path="M 62,33 H 318"></animateMotion>
+          </circle>
+          <circle cx="190" cy="33" r="24" stroke="#2DD4BF" stroke-width="1" fill="none">
+            <animate attributeName="r" from="24" to="40" dur="2.8s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2.8s" repeatCount="indefinite"></animate>
+          </circle>
+          <rect x="28" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <rect x="36" y="26" width="18" height="14" rx="2.5" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></rect>
+          <path d="M 37,28 L 45,35 L 53,28" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></path>
+          <rect x="168" y="11" width="44" height="44" rx="12" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.2"></rect>
+          <path d="M 190,19 L 193.2,29.8 204,33 193.2,36.2 190,47 186.8,36.2 176,33 186.8,29.8 Z" fill="#2DD4BF" opacity="0.9"></path>
+          <rect x="318" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <path d="M 328,33 l 4.5,4.5 9,-9.5" stroke="#2DD4BF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <h2 id="cta-h">Let's talk about your data.</h2>
+        <p class="lead" style="max-width: 580px;">We will show you what exactly would go to the model in your process
+          and which option pays off. The call is free and there's no obligation.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a free consultation</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>

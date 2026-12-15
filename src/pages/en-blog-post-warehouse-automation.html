@@ -1,0 +1,303 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak w pozostalych wpisach) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to stop retyping invoices into goods received notes: six steps",
+    "description": "Six steps from a supplier invoice to a goods received note (PZ) with no retyping, what the automation checks along the way, and what it costs.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/warehouse-process-automation/",
+    "author": { "@type": "Person", "name": "Adam Nelip", "url": "https://fluinty.pl/zespol/adam-nelip/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/en/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Will the automation book goods into stock by itself?", "acceptedAnswer": {"@type": "Answer", "text": "No. The automation prepares the PZ, and stock changes only when the warehouse operative confirms the delivery. Only they can see what actually arrived."}},
+      {"@type": "Question", "name": "What if the invoice arrives before the goods?", "acceptedAnswer": {"@type": "Answer", "text": "The automation prepares the PZ straight away and the document waits until the warehouse operative confirms the delivery. If the goods arrive first and the supplier emails the delivery note, the automation prepares the PZ from that note and fills in the prices when the invoice arrives, provided your software allows it. If the delivery note exists only on paper, the warehouse operative raises the PZ and the automation compares it with the invoice afterwards."}},
+      {"@type": "Question", "name": "Do we have to change our warehouse software?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. The automation saves documents in the software you already use. If the software cannot be connected to anything, a robot enters the data in the same screens an employee would use."}},
+      {"@type": "Question", "name": "Can this be done if we run the warehouse in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The automation then adds rows to the spreadsheet, just as at Holbox it adds data from invoices to a Google spreadsheet."}}
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Guide</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">How to stop retyping invoices into goods received notes: six steps</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/adam-nelip.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);"><a href="{{ROOT}}zespol/adam-nelip/" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Adam Nelip</a> &middot; 8 min read &middot; <time datetime="2026-12-15">15 December 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">In many wholesalers and factories, someone retypes every purchase invoice into a goods received note (PZ), line by line, and converts cartons into pieces on top of that. This is the part of warehouse process automation we cover here, step by step: how to set up your warehouse so that an automation enters the invoice data and the warehouse operative only confirms what arrived. We do not cover scanners, robots or WMS systems.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this guide</p>
+          <ol>
+            <li><a href="#dokumenty">PZ, WZ and RW in brief</a></li>
+            <li><a href="#czas">Where the time goes</a></li>
+            <li><a href="#kroki">Six steps to an automatic PZ</a></li>
+            <li><a href="#wz-rw">WZ and RW on the sales side</a></li>
+            <li><a href="#holbox">An example from Holbox</a></li>
+            <li><a href="#kiedy-nie">When it does not pay off</a></li>
+            <li><a href="#koszt">What it costs</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="{{ROOT}}en/#calculator">Work out what manual work costs you
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="dokumenty">PZ, WZ and RW in brief</h2>
+          <p class="body-2">You raise a PZ (goods received note) when goods or materials arrive from a supplier. Once it is approved in your software, stock goes up and the software records the purchase price. You raise a WZ (goods issue note) when goods leave for a customer. An RW (internal issue note) records material issued to production or for the company's own use. Two more documents appear in some warehouses: a PW (production receipt) when finished products move from production into the warehouse, and an MM (transfer) when goods move from one warehouse to another.</p>
+          <p class="body-2">The data for these documents almost always exists somewhere already. A PZ comes from a purchase invoice or a delivery note, a WZ from an order or a sales invoice, and an RW from a recipe and a production report. Someone carries that data from one place to another, and that is the part an automation can take over.</p>
+
+          <h2 id="czas">Where the time goes with warehouse documents</h2>
+          <p class="body-2">Typing in the numbers takes little time. Most of it goes on matching what the supplier wrote to what you have in your software.</p>
+          <ul class="art-list body-2">
+            <li><b>Names.</b> The supplier writes "Stretch film 23 mic 500 mm" on the invoice, while your item master has the same product under the code FOL-STR-500. Someone has to know it is the same thing.</li>
+            <li><b>Units.</b> The supplier sells in cartons of 12 or in rolls, and you count stock in pieces or in metres.</li>
+            <li><b>Partial deliveries.</b> The invoice says 100 pieces and 80 arrived. The rest comes a week later, often with no new invoice.</li>
+            <li><b>Sequence.</b> Sometimes the invoice arrives before the goods, sometimes two weeks after. Someone keeps track of which deliveries are still waiting for a document.</li>
+            <li><b>Prices.</b> The supplier gives a discount on the whole invoice and adds transport as a separate line. To get the purchase price right in your software, that has to be spread across the goods.</li>
+          </ul>
+          <p class="body-2">Let's do the maths with round numbers. If one PZ with ten lines takes someone 10 minutes and you have 150 deliveries a month, that comes to 25 hours a month, more than three working days. Then there are the mistakes. One wrong unit on one line is enough for the stock in your software to stop matching what is on the shelf.</p>
+
+          <h2 id="kroki">Warehouse process automation, step by step</h2>
+          <p class="body-2">This is how we would prepare a warehouse for an automatic PZ. The same steps are useful even if you decide to do it yourselves.</p>
+
+          <h3>Step 1. Collect the documents from one month</h3>
+          <p class="body-2">Set aside the purchase invoices and delivery notes from the last month. Check how many suppliers you have and in what form each one sends invoices: by email as a PDF, on paper with the goods, or through a portal you have to download them from. A few suppliers usually send most of the documents, and that is where to start.</p>
+
+          <h3>Step 2. Build a mapping table for each supplier</h3>
+          <p class="body-2">A mapping table is an ordinary table. One column holds the supplier's product name or code, the second holds your item code, and the third holds the unit conversion, for example 1 carton = 12 pieces. The automation checks it for every invoice. When it meets a line that is not in the mapping table, it does not guess. It asks a person and adds the answer to the table. Over time the questions get rarer, because suppliers tend to sell you the same things again and again.</p>
+
+          <h3>Step 3. Decide what the automation checks before saving</h3>
+          <p class="body-2">Before anything reaches your software, the automation checks the document against a list we agree with you. The list usually includes:</p>
+          <ul class="art-list body-2">
+            <li>whether the invoice shows the supplier, number, lines, quantities and prices,</li>
+            <li>whether every line has an item code in the mapping table,</li>
+            <li>whether the quantities match the purchase order, if you keep purchase orders in the software,</li>
+            <li>whether the price differs from the last one by more than you allow, for example 10%.</li>
+          </ul>
+          <p class="body-2">If something does not match, the document waits for a person, with a note saying exactly what. The automation corrects nothing for you.</p>
+
+          <h3>Step 4. Leave the delivery confirmation to the warehouse operative</h3>
+          <p class="body-2">The automation reads documents, but it cannot see the pallet. That is why it saves the PZ as a document awaiting approval. Many warehouse programs let you save it as an unposted draft. On receipt, the warehouse operative checks the quantities, corrects any that are wrong and approves the document. They no longer retype ten lines. They only check them.</p>
+
+          <h3>Step 5. Choose how the data gets into your software</h3>
+          <ul class="art-list body-2">
+            <li><b>The software has an API.</b> The automation saves the document in the software directly. This is the most reliable route.</li>
+            <li><b>The software accepts a file import.</b> The automation prepares a file of documents and the software loads it. Many warehouse programs have such an import.</li>
+            <li><b>The software cannot be connected to anything.</b> Then a robot enters the data in the same screens an employee would use. This is how we enter orders into the ERP at Eticod, and we describe the whole flow in the post <a href="{{ROOT}}en/blog/email-orders-into-erp/">How email orders get into an ERP</a>. We cover the robot itself in the post <a href="{{ROOT}}en/blog/what-is-rpa/">What is RPA</a>.</li>
+          </ul>
+
+          <h3>Step 6. At first the automation runs alongside you</h3>
+          <p class="body-2">For the first few weeks the automation prepares the PZs and someone on your team compares them with what they would have entered themselves. Meanwhile you fill in the mapping table and refine the checklist. You stop the manual retyping only when the automation's documents match.</p>
+
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>The mapping table matters most.</b> Reading an invoice is the easy part these days. You will save the most time with a table that links the supplier's names to your own item codes. It will be useful even if you never set up an automation.</p>
+          </aside>
+
+          <aside class="art-cta" id="talk" aria-label="Free consultation">
+            <p class="art-cta-title">Tell us about one process.</p>
+            <p class="art-cta-text">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a free consultation</a>
+          </aside>
+
+          <h2 id="wz-rw">WZ and RW on the sales side</h2>
+          <p class="body-2">On the sales side the data is usually already in some system: an online shop, an invoicing program or an ERP. The trouble starts when you keep sales in one program and the warehouse in another. Someone then has to retype every sales invoice into a WZ so that stock matches. The automation can fetch new invoices every hour and prepare a WZ for each, using the same mapping table of item codes.</p>
+          <p class="body-2">In a manufacturing company, selling a product also means using up material. If you have bills of materials (BOMs), the automation can work out from a sales invoice or a production report how much material went into the products, and prepare the RW. It calculates strictly by the recipe, so the recipe has to be up to date. If the shop floor used more than the recipe allows, a person still enters the difference.</p>
+          <p class="body-2">We cover what else can be automated in a factory in the post <a href="{{ROOT}}en/blog/manufacturing-process-automation/">Manufacturing process automation in SMEs</a>.</p>
+
+          <h2 id="holbox">At Holbox an automation already reads invoices from emails</h2>
+          <p class="body-2">Holbox makes cardboard display stands. Since November 2025 an automation there has been reading invoices from emails and entering them into the reporting spreadsheet. Before that, the team spent 30 to 40 hours a month on it. We do not enter this data into the warehouse, but the first part of the route for a PZ is the same: the email, reading the document and checking that no field is empty. A mapping table of item codes, a unit conversion and the warehouse operative's confirmation come on top. <a href="{{ROOT}}en/case-studies/holbox/">The Holbox case study</a>.</p>
+
+          <h2 id="kiedy-nie">When warehouse automation does not pay off</h2>
+          <p class="body-2">If you have a few deliveries a week and each has two lines, retyping them takes a moment. An automation would take years to pay back.</p>
+          <p class="body-2">If the same product has several codes in your item master, tidy the master first. Otherwise the automation will enter the same product under different codes and your stock will still not match.</p>
+          <p class="body-2">If most invoices arrive on paper with the goods, someone has to scan or photograph them. The automation can handle a scan, but it cannot make the scan for you. In that case, check whether suppliers can send invoices by email.</p>
+          <p class="body-2">If you do not know whether it would pay off for you, start with an audit. We describe what it looks like and what you get from it in the post <a href="{{ROOT}}en/blog/process-audit/">A process audit before automation</a>.</p>
+
+          <h2 id="koszt">What warehouse document automation costs</h2>
+          <ul class="art-list body-2">
+            <li><b>The call</b> takes half an hour and costs nothing. First you tell us where you think time is lost, then we tell you what we could do.</li>
+            <li><b>The audit</b> costs 2,500&nbsp;PLN net. We check what can be automated and whether it will pay off, and we deduct the audit fee from the rollout.</li>
+            <li><b>The rollout</b> costs from 5,000&nbsp;PLN net. We give the exact price after the audit, because it depends on the number of suppliers, your warehouse software and how many exceptions have to be handled. 30 days of fixes are included.</li>
+            <li><b>Care</b> (ongoing support and maintenance) after the rollout costs from 500&nbsp;PLN net a month and is optional. The first month is free; after that, you can cancel with one month's notice.</li>
+          </ul>
+          <p class="body-2">You will find the same amounts in the <a href="{{ROOT}}en/#pricing">pricing on the homepage</a>.</p>
+
+          <h2 id="pytania">Frequently asked questions</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Will the automation book goods into stock by itself?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">No. The automation prepares the PZ, and stock changes only when the warehouse operative confirms the delivery. Only they can see what actually arrived.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>What if the invoice arrives before the goods?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">The automation prepares the PZ straight away and the document waits until the warehouse operative confirms the delivery. If the goods arrive first and the supplier emails the delivery note, the automation prepares the PZ from that note and fills in the prices when the invoice arrives, provided your software allows it. If the delivery note exists only on paper, the warehouse operative raises the PZ and the automation compares it with the invoice afterwards.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Do we have to change our warehouse software?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Usually not. The automation saves documents in the software you already use. If the software cannot be connected to anything, a robot enters the data in the same screens an employee would use.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Can this be done if we run the warehouse in Excel?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Yes. The automation then adds rows to the spreadsheet, just as at Holbox it adds data from invoices to a Google spreadsheet.</div>
+            </details>
+          </div>
+
+          <p class="body-2">You can work out what manual retyping costs you in the <a href="{{ROOT}}en/#calculator">calculator on our homepage</a>. If warehouse documents take someone on your team a few hours a week, <a href="{{ROOT}}en/contact/">tell us about it on a free call</a>.</p>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <svg width="380" height="66" viewBox="0 0 380 66" fill="none" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet" style="opacity: .9; max-width: 100%; height: auto;" aria-hidden="true">
+          <path d="M 62,33 H 168" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <path d="M 212,33 H 318" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <circle class="flow-orb" r="3.5" fill="#5FE9D7" opacity="0">
+            <set attributeName="opacity" to="0.95" begin="0.4s"></set><animateMotion dur="4.2s" begin="0.4s" repeatCount="indefinite" path="M 62,33 H 318"></animateMotion>
+          </circle>
+          <circle cx="190" cy="33" r="24" stroke="#2DD4BF" stroke-width="1" fill="none">
+            <animate attributeName="r" from="24" to="40" dur="2.8s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2.8s" repeatCount="indefinite"></animate>
+          </circle>
+          <rect x="28" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <rect x="36" y="26" width="18" height="14" rx="2.5" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></rect>
+          <path d="M 37,28 L 45,35 L 53,28" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></path>
+          <rect x="168" y="11" width="44" height="44" rx="12" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.2"></rect>
+          <path d="M 190,19 L 193.2,29.8 204,33 193.2,36.2 190,47 186.8,36.2 176,33 186.8,29.8 Z" fill="#2DD4BF" opacity="0.9"></path>
+          <rect x="318" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <path d="M 328,33 l 4.5,4.5 9,-9.5" stroke="#2DD4BF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <h2 id="cta-h">Tell us about one process.</h2>
+        <p class="lead" style="max-width: 580px;">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a free consultation</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>

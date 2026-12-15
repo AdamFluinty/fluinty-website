@@ -1,0 +1,329 @@
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak we wpisie o Eticodzie) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-quote { border-left: 3px solid var(--teal); padding: 6px 0 6px 28px; margin-block: 4px; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.35; color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Manufacturing process automation in SMEs: where the hours really go and how to win them back",
+    "description": "What a small or mid-sized company should automate on the shop floor and what in the production office, shown on orders, invoices and complaints at a label printer, a display maker and a foundry.",
+    "inLanguage": "en",
+    "datePublished": "2026-11-06",
+    "dateModified": "2026-11-06",
+    "mainEntityOfPage": "https://fluinty.pl/en/blog/manufacturing-process-automation/",
+    "author": { "@type": "Person", "name": "Patryk Bielecki", "url": "https://fluinty.pl/zespol/patryk-bielecki/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/en/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Does automating the production office change anything on the shop floor?", "acceptedAnswer": { "@type": "Answer", "text": "People on the shop floor work as they did before. What changes is what reaches them: the order gets into the system faster, the dates are already calculated, and there are no typos in the item code or the quantity." } },
+      { "@type": "Question", "name": "Can this be connected to our production software or ERP?", "acceptedAnswer": { "@type": "Answer", "text": "Almost always. If the software can be connected to other systems directly, we use that. If not, a robot enters the data through the same screen an employee uses. That is how it works at the Eticod label printer." } },
+      { "@type": "Question", "name": "Who on our side has to be involved?", "acceptedAnswer": { "@type": "Answer", "text": "At the start you need someone who knows the process and can describe how it works today, and someone from IT for an hour or two to give access to the mailbox, set up a service account in the system and sometimes configure a VPN. After the rollout, one person picks up the exceptions, meaning the cases the system was not sure about." } }
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Breadcrumbs">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="{{ROOT}}en/blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Guide</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">Manufacturing process automation in SMEs: where the hours really go and how to win them back</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="{{ROOT}}assets/zespol/patryk-bielecki.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);"><a href="{{ROOT}}zespol/patryk-bielecki/" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Patryk Bielecki</a> &middot; 5 min read &middot; <time datetime="2026-11-06">6 November 2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">A welding robot or a line that packs cartons by itself is only one side of manufacturing automation. In a company of 30 or 150 people, hours also go elsewhere:
+          into orders retyped into the system, supplier invoices, and complaints that someone has to untangle
+          before anything can even start. We cover both sides, but we give more space to the second. That's where small and mid-sized plants win back time fastest and at the lowest cost.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Contents"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">In this guide</p>
+          <ol>
+            <li><a href="#czym-jest">What manufacturing automation is</a></li>
+            <li><a href="#hala">Automation on the shop floor</a></li>
+            <li><a href="#biuro">Where the hours go</a></li>
+            <li><a href="#zamowienia">Orders: a label printer</a></li>
+            <li><a href="#faktury">Invoices: a display maker</a></li>
+            <li><a href="#reklamacje">Complaints: a foundry</a></li>
+            <li><a href="#od-czego">Where to start</a></li>
+            <li><a href="#koszt">Cost and timescale</a></li>
+            <li><a href="#pytania">Frequently asked questions</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="{{ROOT}}en/#calculator">Work out what manual work costs you
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="czym-jest">What manufacturing process automation is</h2>
+          <p class="body-2">Manufacturing process automation means handing over to machines and software the tasks
+            that people do today. In a plant it happens on two levels:</p>
+          <ul class="art-list body-2">
+            <li><b>On the shop floor.</b> Machines, industrial robots, controllers and lines that feed, process,
+              inspect and pack on their own. This is also what people mean by robotising production.</li>
+            <li><b>In the production office.</b> Here someone takes orders, plans deadlines, buys materials, enters supplier invoices, handles complaints and prepares reports. It is everything that has to happen before a machine starts, and everything that is left after dispatch.</li>
+          </ul>
+          <p class="body-2">Most texts on production automation are about the first level. The first page of search results is full of automation integrators and machine makers. The second level gets lost in that
+            noise, even though in a small plant that is where the most time goes.</p>
+
+          <h2 id="hala">Automation on the shop floor: when it pays off</h2>
+          <p class="body-2">A robot or an automated line means an investment in equipment, an integrator's project and often
+            a rebuilt workstation. It pays off with large, repeatable runs: the same part, the same
+            operation, thousands of pieces. With short runs and frequent changeovers the sums look worse, because
+            the robot has to be reset every time.</p>
+          <p class="body-2">That is not what we do. If you are thinking about robotising a workstation, talk
+            to an industrial automation integrator. We work on the second level.</p>
+
+          <h2 id="biuro">Where the hours really go in a small plant</h2>
+          <p class="body-2">In the plants we work with, most of the time goes on what happens around
+            production. It usually looks like this:</p>
+          <ul class="art-list body-2">
+            <li>orders arrive by email and someone retypes them into the system, line by line,</li>
+            <li>invoices and purchasing documents go into a spreadsheet by hand, so cost reports are always late,</li>
+            <li>complaints arrive in different languages, with photos and with incomplete details,</li>
+            <li>dispatch and production dates are worked out in someone's head or on a wall calendar.</li>
+          </ul>
+          <p class="body-2">Each of these tasks repeats day after day, and each time it can end in a typo.
+            A typo in an item code or a quantity shows up only in production,
+            when it costs the most.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>In a small plant, start with the office.</b> A robot on the shop floor usually costs hundreds of thousands of zlotys and takes months of preparation. Orders, invoices and complaints can be put in order
+              in a few weeks, for a fraction of that, and without stopping production. The money you win back in the office can
+              then go to the shop floor, once you know it will pay off.</p>
+          </aside>
+
+          <aside class="art-cta" id="talk" aria-label="Free consultation">
+            <p class="art-cta-title">Tell us about one process.</p>
+            <p class="art-cta-text">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+            <a class="btn btn-primary" href="{{ROOT}}en/contact/">Book a free consultation</a>
+          </aside>
+
+          <h2 id="zamowienia">Orders from emails: a label printer</h2>
+          <p class="body-2">Eticod of Katowice has been printing self-adhesive labels for 30 years. Orders arrive by email,
+            in the body or as a PDF attachment, and each customer sends them in their own way. Retyping one into the system
+            took 20 to 25&nbsp;minutes, and there are 300 to 500 of them a month.</p>
+          <p class="body-2">Today an agent watches the mailbox, reads the email and the attachment, checks that it has all the fields
+            and enters the order into the system. It also works out the dates: dispatch falls 7&nbsp;days before delivery,
+            production 2&nbsp;days before dispatch, and if either date lands on a weekend, it moves back to Friday.
+            An order saying "same as last time" with no item code does not go any further. It goes back to a person.</p>
+          <p class="body-2">By our calculation the team saves around 160 hours a month this way, and since the launch in March 2026
+            not a single incorrect entry has reached the system. The printer's software does not accept data from outside, so
+            a robot does the last step, clicking through the same screens an employee would. We write more about this in the post
+            <a href="{{ROOT}}en/blog/what-is-rpa/">What is RPA</a>, and the whole flow is on the <a href="{{ROOT}}en/case-studies/eticod/">Eticod case study page</a>.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>Do not replace your system just to automate something.</b> In plants you often hear that a new ERP has to come first. The software at Eticod cannot be connected to
+              anything, and yet orders get into it on their own. Replacing a system is often a year of work
+              and a big risk. Sorting out what goes into it takes a few weeks.</p>
+          </aside>
+
+          <h2 id="faktury">Invoices and purchasing documents: a display maker</h2>
+          <p class="body-2">Holbox designs and makes cardboard displays and POS materials. Supplier invoices
+            arrive by email: PDFs in different layouts, sometimes a photo from a phone. The team retyped
+            them into spreadsheets that feed the cost reports, and it took 30 to 40&nbsp;hours
+            a month.</p>
+          <p class="body-2">Now the system picks out the emails with an invoice, saves the attachments to Drive, reads the
+            supplier, number, dates and amounts from them and enters them into a spreadsheet. A document with an empty or unreadable field does not reach the spreadsheet and waits for a person. Since November 2025 around 2,400 documents have gone through this way. You will find the details on the <a href="{{ROOT}}en/case-studies/holbox/">Holbox case study page</a>.</p>
+          <p class="body-2">The cost of material, transport
+            and subcontractors shows up in the report straight away. There is no waiting for someone to find time
+            to retype, so you can see as you go whether the company is making money on a job.</p>
+
+          <h2 id="reklamacje">Complaints with photos: a foundry</h2>
+          <p class="body-2">Bodtech of Wodzisław Śląski casts couplings and firefighting equipment for customers
+            in many countries. Complaints arrive by email in German, English and other languages, with
+            photos of the damage and often with no complaint number. Before a case reached the assessor, someone had to
+            read it, look at the photos and ask about what was missing. It took about an hour per report.</p>
+          <p class="body-2">Today an agent recognises the language, describes the photos, creates a folder and an entry in the register, and
+            asks the customer for a missing number in their own language. A request for a phone call goes straight to a person.
+            The expert gets the whole file: the case card and the described photos. We write more on the <a href="{{ROOT}}en/case-studies/bodtech/">Bodtech case study page</a>.</p>
+          <aside class="art-take" aria-label="Our view">
+            <p class="eyebrow">Our view</p>
+            <p class="body-2"><b>We automate what happens before the decision.</b> At Bodtech the system doesn't assess complaints; the assessor decides. In the same way at Eticod a person fills in a missing item code, and at Holbox a person enters an unreadable payment date. Wherever something has to
+              be judged or guessed, the case goes to a person. That is why you can trust what reaches the system.</p>
+          </aside>
+
+          <h2 id="od-czego">Where to start automating in a plant</h2>
+          <p class="body-2">For a week, write down the tasks in the office that someone repeats every day. Next to
+            each one, note how many times a month it happens and how long it takes. The ones that start
+            with an email, a file or a form, and follow a clear rule for what to do with the data, go to the top of the list. Then work out the cost:</p>
+          <p class="art-calc">repetitions per month × minutes per repetition ÷ 60 × cost of an hour of work</p>
+          <p class="body-2">You can put your own numbers into the <a href="{{ROOT}}en/#calculator">calculator on our
+            homepage</a>. Pick one task from the top of the list and one number that tells you whether
+            it works, for example the number of orders entered without corrections. Take on the next process only
+            when the first one works. We write more about this in the guide <a href="{{ROOT}}en/blog/business-automation/">Business automation for SMEs</a>.
+            We cover what AI does in such processes and what rule-based software does in the post <a href="{{ROOT}}en/blog/ai-automation/">AI automation for business</a>.</p>
+
+          <h2 id="koszt">Cost and timescale</h2>
+          <ul class="art-list body-2">
+            <li><b>The audit</b> takes about two days and costs 2,500&nbsp;PLN net. We deduct it from the rollout.</li>
+            <li><b>The rollout</b> starts at 5,000&nbsp;PLN net and takes three to seven weeks, depending
+              on scope.</li>
+            <li><b>Care</b> after the rollout costs from 500&nbsp;PLN net per month and is optional.</li>
+          </ul>
+          <p class="body-2">If the sums show that a rollout would not pay back, we say so before any contract is signed.
+            <a href="{{ROOT}}en/#pricing">The full pricing is on the homepage</a>.</p>
+
+          <h2 id="pytania">Frequently asked questions</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Does automating the production office change anything on the shop floor?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">People on the shop floor work as they did before. What changes is what reaches them:
+                the order gets into the system faster, the dates are already calculated, and there are no typos in the item code or the quantity.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Can this be connected to our production software or ERP?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Almost always. If the software can be connected to other systems directly, we use
+                that. If not, a robot enters the data through the same screen an employee uses. That is how it works
+                at the Eticod label printer.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Who on our side has to be involved?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">At the start you need someone who knows the process and can describe how it works today, and someone from IT for an hour or two to give access to the mailbox, set up a service account in the system and sometimes configure a VPN. After the rollout, one
+                person picks up the exceptions, meaning the cases the system was not sure about.</div>
+            </details>
+          </div>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="{{ROOT}}en/blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              All posts
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <svg width="380" height="66" viewBox="0 0 380 66" fill="none" xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet" style="opacity: .9; max-width: 100%; height: auto;" aria-hidden="true">
+          <path d="M 62,33 H 168" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <path d="M 212,33 H 318" stroke="rgba(45,212,191,0.4)" stroke-width="1.5" stroke-dasharray="5 8">
+            <animate attributeName="stroke-dashoffset" from="0" to="-104" dur="4s" repeatCount="indefinite"></animate>
+          </path>
+          <circle class="flow-orb" r="3.5" fill="#5FE9D7" opacity="0">
+            <set attributeName="opacity" to="0.95" begin="0.4s"></set><animateMotion dur="4.2s" begin="0.4s" repeatCount="indefinite" path="M 62,33 H 318"></animateMotion>
+          </circle>
+          <circle cx="190" cy="33" r="24" stroke="#2DD4BF" stroke-width="1" fill="none">
+            <animate attributeName="r" from="24" to="40" dur="2.8s" repeatCount="indefinite"></animate>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2.8s" repeatCount="indefinite"></animate>
+          </circle>
+          <rect x="28" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <rect x="36" y="26" width="18" height="14" rx="2.5" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></rect>
+          <path d="M 37,28 L 45,35 L 53,28" stroke="#2DD4BF" stroke-opacity="0.85" stroke-width="1.4"></path>
+          <rect x="168" y="11" width="44" height="44" rx="12" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.2"></rect>
+          <path d="M 190,19 L 193.2,29.8 204,33 193.2,36.2 190,47 186.8,36.2 176,33 186.8,29.8 Z" fill="#2DD4BF" opacity="0.9"></path>
+          <rect x="318" y="16" width="34" height="34" rx="10" fill="#082A4E" stroke="#2DD4BF" stroke-opacity="0.45"></rect>
+          <path d="M 328,33 l 4.5,4.5 9,-9.5" stroke="#2DD4BF" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+
+        <h2 id="cta-h">Tell us about one process.</h2>
+        <p class="lead" style="max-width: 580px;">We'll get back to you within 24 hours. The call is free and there's no obligation.</p>
+        <a class="btn btn-primary glow" href="{{ROOT}}en/contact/">Book a free consultation</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>
