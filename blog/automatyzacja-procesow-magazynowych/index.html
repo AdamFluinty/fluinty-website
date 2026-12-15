@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Cookiebot Consent Management -->
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="93a7f614-5248-4783-ab51-4cea7fc7d76e"
+    data-blockingmode="auto" type="text/javascript" async></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SZ9P7Y055L" data-cookieconsent="ignore"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'denied',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('js', new Date());
+    gtag('config', 'G-SZ9P7Y055L');
+  </script>
+
+  <title>Automatyzacja procesów magazynowych krok po kroku | Fluinty</title>
+  <meta name="description" content="Pokazujemy krok po kroku, jak PZ powstaje z faktury zakupowej bez przepisywania i co przy tym sprawdza automat. Podajemy też ceny.">
+  <link rel="canonical" href="https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fluinty">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/">
+  <meta property="og:title" content="Automatyzacja procesów magazynowych krok po kroku | Fluinty">
+  <meta property="og:description" content="Pokazujemy krok po kroku, jak PZ powstaje z faktury zakupowej bez przepisywania i co przy tym sprawdza automat. Podajemy też ceny.">
+  <meta property="og:image" content="https://fluinty.pl/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- favicon.ico ma 5 KB (16/32/48 px); assets/favicon.png to ten sam znak, ale 512x581 px i 200 KB -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Space Grotesk tylko 600 i 700: site.css nie uzywa 500 w kroju naglowkowym -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+
+<body class="page-blog">
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="../../" aria-label="Fluinty, strona główna">
+        <img src="../../assets/logo.png" alt="" width="28" height="28">
+        <span class="brand-word">fluinty.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Główna">
+        <a href="../../#realizacje">Realizacje</a>
+        <a href="../../#co-automatyzujemy">Co automatyzujemy</a>
+        <a href="../../#produkty">Produkty</a>
+        <a href="../../#zespol">Zespół</a>
+        <a href="../../#cennik">Cennik</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../kontakt/">Kontakt</a>
+      </nav>
+
+      <div class="nav-side">
+        <a class="nav-lang" href="/en/" hreflang="en" lang="en">EN</a>
+        <a class="nav-cta" href="../../kontakt/">Bezpłatna konsultacja</a>
+        <a class="nav-pill" href="../../kontakt/">Umów</a>
+        <button class="nav-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-mobile"
+          aria-label="Menu">
+          <svg data-icon-open width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg data-icon-close hidden width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-drawer" id="menu-mobile" aria-label="Menu" data-open="false">
+      <a href="../../#realizacje">Realizacje</a>
+      <a href="../../#co-automatyzujemy">Co automatyzujemy</a>
+      <a href="../../#produkty">Produkty</a>
+      <a href="../../#zespol">Zespół</a>
+      <a href="../../#cennik">Cennik</a>
+      <a href="../../blog/" aria-current="page">Blog</a>
+      <a href="../../kontakt/">Kontakt</a>
+      <div class="drawer-foot">
+        <a class="btn btn-primary" href="../../kontakt/">Umów bezpłatną konsultację</a>
+        <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+        <a href="tel:+48509843514">+48 509 843 514</a>
+        <a href="/en/" hreflang="en" lang="en">EN</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+  <style>
+    /* CTA na dole: rury z kulkami, oddychajaca luna od dolu, siatka (jak w pozostalych wpisach) */
+    [data-cta-deco] { background-image: radial-gradient(760px 420px at 50% 115%, rgba(0,196,180,.2), transparent 70%), repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, transparent 1px 90px), repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 90px); }
+    [data-cta-deco] .bg-deco { opacity: .8; }
+    [data-cta-deco] .cta-contacts { gap: 24px; justify-content: center; font-family: var(--mono); }
+    [data-cta-deco] .cta-dot { width: 4px; height: 4px; border-radius: 50%; background: #4E7099; display: inline-block; }
+    @media (max-width: 640px) {
+      [data-cta-deco] { background-image: radial-gradient(360px 240px at 50% 115%, rgba(0,196,180,.2), transparent 70%); }
+      [data-cta-deco] .bg-deco, [data-cta-deco] .cta-dot { display: none; }
+      [data-cta-deco] .cta-contacts { flex-direction: column; gap: 4px; }
+      [data-cta-deco] .cta-contacts a, [data-post] .link-more, [data-post] nav a { display: inline-flex; align-items: center; min-height: 40px; }
+      [data-post] nav a { min-width: 40px; }
+    }
+    @keyframes pbRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    [data-post] .wrap > .stack > * { animation: pbRise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+    [data-post] .wrap > .stack > :nth-child(2) { animation-delay: .18s; }
+    [data-post] .wrap > .stack > :nth-child(3) { animation-delay: .31s; }
+    [data-post] .wrap > .stack > :nth-child(4) { animation-delay: .44s; }
+    @media (prefers-reduced-motion: reduce) { [data-post] .wrap > .stack > * { animation: none !important; } }
+    [data-post] .wrap > .stack > p.row { flex-wrap: nowrap; }
+
+    /* tresc artykulu */
+    [data-post] .art h2 { font-size: clamp(23px, 2.4vw, 30px); margin-top: 22px; scroll-margin-top: 96px; }
+    [data-post] .art h2:first-child { margin-top: 0; }
+    [data-post] .art h3 { font-size: clamp(19px, 1.9vw, 22px); margin-top: 8px; scroll-margin-top: 96px; }
+    [data-post] .art a:not(.link-more) { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+    [data-post] .art-list { display: flex; flex-direction: column; gap: 10px; }
+    [data-post] .art-list li { position: relative; padding-left: 22px; color: var(--text-2); }
+    [data-post] .art-list li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--teal); }
+    [data-post] .art-list b { color: var(--text); }
+    [data-post] .art-calc { background: var(--gray); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-family: var(--mono); font-size: 15px; line-height: 1.6; color: var(--text); }
+    /* spis tresci: na komputerze z prawej i przyklejony, na telefonie nad tekstem */
+    [data-post] .art-toc ol { display: flex; flex-direction: column; gap: 10px; counter-reset: toc; }
+    [data-post] .art-toc li { counter-increment: toc; display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+    [data-post] .art-toc li::before { content: counter(toc, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--text-3); padding-top: 2px; }
+    [data-post] .art-toc a { color: var(--text-2); }
+    [data-post] .art-toc a:hover { color: var(--teal-text); }
+    /* overflow: hidden z .sec wylacza sticky, clip przycina tak samo, a sticky dziala */
+    section.sec[data-post] { overflow: clip; }
+    @media (min-width: 900px) {
+      [data-post] .art-aside { order: 2; position: sticky; top: 96px; }
+    }
+    /* ramka "Naszym zdaniem" */
+    [data-post] .art-take { background: var(--gray); border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 12px; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Dokumenty magazynowe bez przepisywania. Jak PZ powstaje z faktury zakupowej",
+    "description": "Pokazujemy krok po kroku, jak PZ powstaje z faktury zakupowej bez przepisywania i co przy tym sprawdza automat. Podajemy też ceny.",
+    "inLanguage": "pl-PL",
+    "datePublished": "2026-12-15",
+    "dateModified": "2026-12-15",
+    "mainEntityOfPage": "https://fluinty.pl/blog/automatyzacja-procesow-magazynowych/",
+    "author": { "@type": "Person", "name": "Adam Nelip", "url": "https://fluinty.pl/zespol/adam-nelip/" },
+    "publisher": { "@type": "Organization", "name": "Fluinty", "url": "https://fluinty.pl/", "logo": { "@type": "ImageObject", "url": "https://fluinty.pl/assets/logo.png" } }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Czy automat sam przyjmie towar na stan?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Automat przygotowuje PZ, a stan zmienia się dopiero wtedy, gdy magazynier potwierdzi dostawę. Tylko on widzi, co naprawdę przyjechało."}},
+      {"@type": "Question", "name": "Co, jeśli faktura przychodzi przed towarem?", "acceptedAnswer": {"@type": "Answer", "text": "Automat przygotowuje PZ od razu, a dokument czeka, aż magazynier potwierdzi dostawę. Gdy pierwszy przyjeżdża towar, a dostawca przysyła dokument dostawy mailem, automat przygotowuje PZ z tego dokumentu, a ceny uzupełnia po nadejściu faktury, jeśli Wasz program na to pozwala. Gdy dokument dostawy jest tylko na papierze, PZ wystawia magazynier, a automat porównuje je potem z fakturą."}},
+      {"@type": "Question", "name": "Czy musimy zmieniać program magazynowy?", "acceptedAnswer": {"@type": "Answer", "text": "Zwykle nie. Automat zapisuje dokumenty w programie, którego już używacie. Gdy programu nie da się z niczym połączyć, robot wpisuje dane w tych samych oknach co pracownik."}},
+      {"@type": "Question", "name": "Czy da się to zrobić, gdy magazyn prowadzimy w Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Automat dopisuje wtedy wiersze do arkusza, tak jak w Holboksie dopisuje dane z faktur do arkusza Google."}}
+    ]
+  }
+  </script>
+
+  <section class="sec sec-white" aria-labelledby="post-h" data-animated data-post>
+    <svg style="position: absolute; top: 0; right: 0; width: min(460px, 42%); height: auto; pointer-events: none;" viewBox="0 0 460 240"
+      fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M 480,42 H 250 Q 222,42 222,70 V 130" stroke="#E2EAF2" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 480,88 H 330 Q 302,88 302,116 V 250" stroke="#EAF1F7" stroke-width="3" stroke-linejoin="round"></path>
+      <circle cx="222" cy="70" r="3.5" fill="#00C4B4" opacity="0.4"></circle>
+      <rect x="218" y="126" width="8" height="8" rx="2" fill="#00C4B4" opacity="0.45"></rect>
+      <circle r="2.8" fill="#00C4B4" opacity="0" style="filter: drop-shadow(0 0 4px rgba(0,196,180,0.5));"><set attributeName="opacity" to="0.55" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M 480,42 H 250 Q 222,42 222,70 V 130"></animateMotion></circle>
+    </svg>
+
+    <div class="wrap" style="position: relative;">
+      <div class="stack" style="max-width: 880px;">
+        <nav aria-label="Okruszki">
+          <ol class="row label" style="gap: 8px;">
+            <li><a href="../../blog/">Blog</a></li>
+            <li aria-hidden="true">/</li>
+            <li style="color: var(--teal-text);">Poradnik</li>
+          </ol>
+        </nav>
+
+        <h1 id="post-h">Dokumenty magazynowe bez przepisywania. Jak PZ powstaje z faktury zakupowej</h1>
+
+        <p class="row small" style="gap: 12px;">
+          <img src="../../assets/zespol/adam-nelip.jpg" alt="" width="38" height="38"
+            style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 1px solid var(--line);">
+          <span style="font-family: var(--mono);"><a href="../../zespol/adam-nelip/" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Adam Nelip</a> &middot; 8 min &middot; <time datetime="2026-12-15">15.12.2026</time></span>
+        </p>
+
+        <p class="lead" style="max-width: 800px;">W wielu hurtowniach i zakładach ktoś przepisuje każdą fakturę zakupową na PZ, pozycja po pozycji, i jeszcze przelicza kartony na sztuki. Tę część automatyzacji procesów magazynowych opisujemy krok po kroku: jak przygotować magazyn, żeby dane z faktur wpisywał automat, a magazynier tylko potwierdzał, co przyjechało. O skanerach, robotach i systemach WMS tu nie piszemy.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(28px, 4vw, 64px); margin-top: clamp(30px, 4vw, 48px);">
+        <aside class="card sr art-aside art-toc" aria-label="Spis treści"
+          style="flex: 1 1 260px; max-width: 320px; background: var(--gray); gap: 16px;">
+          <p class="eyebrow">W tym tekście</p>
+          <ol>
+            <li><a href="#dokumenty">PZ, WZ i RW w skrócie</a></li>
+            <li><a href="#czas">Na czym schodzi czas</a></li>
+            <li><a href="#kroki">Sześć kroków do automatycznego PZ</a></li>
+            <li><a href="#wz-rw">WZ i RW przy sprzedaży</a></li>
+            <li><a href="#holbox">Przykład z Holboksu</a></li>
+            <li><a href="#kiedy-nie">Kiedy się nie opłaca</a></li>
+            <li><a href="#koszt">Ile kosztuje</a></li>
+            <li><a href="#pytania">Częste pytania</a></li>
+          </ol>
+          <p style="border-top: 1px solid var(--line); padding-top: 16px;">
+            <a class="link-more" href="../../#kalkulator">Policzcie koszt ręcznej pracy
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"></path></svg>
+            </a>
+          </p>
+        </aside>
+
+        <div class="stack art" style="flex: 1 1 520px; max-width: 720px; font-size: 17px; line-height: 1.72;">
+
+          <h2 id="dokumenty">PZ, WZ i RW w skrócie</h2>
+          <p class="body-2">PZ, czyli przyjęcie zewnętrzne, wystawiacie, gdy towar albo materiał przyjeżdża od dostawcy. Po jego zatwierdzeniu w programie rośnie stan, a program zapamiętuje cenę zakupu. WZ, czyli wydanie zewnętrzne, wystawiacie, gdy towar wyjeżdża do klienta. RW, czyli rozchód wewnętrzny, dokumentuje materiał wydany na produkcję albo na potrzeby firmy. Do tego dochodzą PW, kiedy wyroby schodzą z produkcji na magazyn, i MM, kiedy towar przenosicie z jednego magazynu do drugiego.</p>
+          <p class="body-2">Dane do tych dokumentów prawie zawsze już gdzieś są. PZ powstaje z faktury zakupowej albo z dokumentu dostawy, WZ z zamówienia albo faktury sprzedaży, a RW z receptury i raportu z produkcji. Ktoś te dane przenosi z jednego miejsca do drugiego. Tę część może przejąć automat.</p>
+
+          <h2 id="czas">Na czym przy dokumentach magazynowych schodzi czas</h2>
+          <p class="body-2">Samo wpisanie liczb trwa krótko. Najwięcej czasu zajmuje dopasowanie tego, co napisał dostawca, do tego, co macie w programie.</p>
+          <ul class="art-list body-2">
+            <li><b>Nazwy.</b> Dostawca pisze na fakturze „Folia stretch 23 mic 500 mm”, a w Waszej kartotece ten towar ma indeks FOL-STR-500. Ktoś musi wiedzieć, że chodzi o to samo.</li>
+            <li><b>Jednostki.</b> Dostawca sprzedaje w kartonach po 12 sztuk albo w rolkach, a Wy liczycie stan w sztukach albo w metrach.</li>
+            <li><b>Dostawy częściowe.</b> Na fakturze jest 100 sztuk, a przyjechało 80. Reszta dojedzie za tydzień, często bez nowej faktury.</li>
+            <li><b>Kolejność.</b> Faktura czasem przychodzi przed towarem, a czasem dwa tygodnie po nim. Ktoś pilnuje, które dostawy wciąż czekają na dokument.</li>
+            <li><b>Ceny.</b> Dostawca daje rabat na całą fakturę, a transport dolicza osobną pozycją. Żeby cena zakupu w programie się zgadzała, trzeba to rozłożyć na towary.</li>
+          </ul>
+          <p class="body-2">Policzmy to na okrągłych liczbach. Jeśli jedno PZ z dziesięcioma pozycjami zajmuje komuś 10 minut, a dostaw macie 150 w miesiącu, wychodzi 25 godzin miesięcznie, czyli ponad trzy dni pracy. Do tego dochodzą pomyłki. Wystarczy zła jednostka w jednej pozycji, a stan w programie przestaje się zgadzać z tym, co leży na półce.</p>
+
+          <h2 id="kroki">Automatyzacja procesów magazynowych krok po kroku</h2>
+          <p class="body-2">Tak przygotowalibyśmy magazyn do automatycznego PZ. Te same kroki przydadzą się Wam także wtedy, gdy będziecie to robić sami.</p>
+
+          <h3>Krok 1. Zbierzcie dokumenty z jednego miesiąca</h3>
+          <p class="body-2">Odłóżcie faktury zakupowe i dokumenty dostaw z ostatniego miesiąca. Sprawdźcie, ilu macie dostawców i w jakiej postaci każdy z nich przysyła faktury: mailem w PDF-ie, na papierze razem z towarem albo przez portal, z którego trzeba je pobrać. Zwykle kilku dostawców przysyła większość dokumentów i od nich warto zacząć.</p>
+
+          <h3>Krok 2. Zróbcie słownik dla każdego dostawcy</h3>
+          <p class="body-2">Słownik to zwykła tabela. W jednej kolumnie jest nazwa albo kod towaru u dostawcy, w drugiej Wasz indeks, a w trzeciej przelicznik jednostek, na przykład 1 karton to 12 sztuk. Automat zagląda do niej przy każdej fakturze. Gdy trafi na pozycję, której w słowniku nie ma, nie zgaduje, tylko pyta człowieka, a odpowiedź dopisuje do tabeli. Z czasem takich pytań jest coraz mniej, bo dostawcy zwykle sprzedają Wam w kółko te same rzeczy.</p>
+
+          <h3>Krok 3. Ustalcie, co automat sprawdza przed zapisem</h3>
+          <p class="body-2">Zanim cokolwiek trafi do programu, automat sprawdza dokument według listy, którą ustalamy razem z Wami. Zwykle są na niej takie punkty:</p>
+          <ul class="art-list body-2">
+            <li>czy na fakturze są dostawca, numer, pozycje, ilości i ceny,</li>
+            <li>czy każda pozycja ma swój indeks w słowniku,</li>
+            <li>czy ilości zgadzają się z zamówieniem do dostawcy, jeśli zamówienia prowadzicie w programie,</li>
+            <li>czy cena nie odbiega od ostatniej bardziej, niż ustalicie, na przykład o 10%.</li>
+          </ul>
+          <p class="body-2">Gdy coś się nie zgadza, dokument czeka na człowieka z opisem, co dokładnie. Automat niczego za Was nie poprawia.</p>
+
+          <h3>Krok 4. Zostawcie magazynierowi potwierdzenie dostawy</h3>
+          <p class="body-2">Automat czyta dokumenty, ale nie widzi palety. Dlatego zapisuje PZ jako dokument do zatwierdzenia. W wielu programach magazynowych da się go zostawić w buforze albo jako niezatwierdzony. Magazynier przy przyjęciu sprawdza ilości, poprawia te, które się nie zgadzają, i zatwierdza dokument. Dziesięciu pozycji nie musi już przepisywać, wystarczy, że je sprawdzi.</p>
+
+          <h3>Krok 5. Wybierzcie, jak dane trafią do programu</h3>
+          <ul class="art-list body-2">
+            <li><b>Program ma API.</b> Automat zapisuje dokument w programie bezpośrednio. To najpewniejsza droga.</li>
+            <li><b>Program przyjmuje import z pliku.</b> Automat przygotowuje plik z dokumentami, a program go wczytuje. Wiele programów magazynowych ma taki import.</li>
+            <li><b>Programu nie da się z niczym połączyć.</b> Wtedy robot wpisuje dane w tych samych oknach co pracownik. Tak wpisujemy zamówienia do ERP w Eticodzie, a cały przebieg opisujemy we wpisie <a href="../../blog/zamowienia-z-maili-do-erp/">Jak zamówienia z maili trafiają do ERP</a>. O samym robocie piszemy we wpisie <a href="../../blog/co-to-jest-rpa/">Co to jest RPA</a>.</li>
+          </ul>
+
+          <h3>Krok 6. Na początku automat działa równolegle z Wami</h3>
+          <p class="body-2">Przez pierwsze tygodnie automat przygotowuje PZ, a ktoś z zespołu porównuje je z tym, co sam by wpisał. Przy okazji uzupełniacie słownik i poprawiacie listę kontroli. Z ręcznego przepisywania rezygnujecie dopiero wtedy, gdy dokumenty od automatu się zgadzają.</p>
+
+          <aside class="art-take" aria-label="Naszym zdaniem">
+            <p class="eyebrow">Naszym zdaniem</p>
+            <p class="body-2"><b>Najwięcej daje słownik.</b> Odczytanie faktury to dziś najłatwiejsza część. Najwięcej czasu oszczędzicie dzięki tabeli, w której nazwy dostawcy łączą się z Waszymi indeksami. Przyda się Wam ona nawet wtedy, gdy automatu nigdy nie postawicie.</p>
+          </aside>
+
+          <h2 id="wz-rw">WZ i RW przy sprzedaży</h2>
+          <p class="body-2">Przy sprzedaży dane zwykle są już w jakimś systemie: w sklepie internetowym, w programie do faktur albo w ERP. Kłopot zaczyna się wtedy, gdy sprzedaż prowadzicie w jednym programie, a magazyn w drugim. Ktoś musi wtedy przepisywać każdą fakturę sprzedaży na WZ, żeby stany się zgadzały. Automat może co godzinę pobierać nowe faktury i przygotowywać do nich WZ według tego samego słownika indeksów.</p>
+          <p class="body-2">W firmie produkcyjnej sprzedaż wyrobu oznacza też zużycie materiału. Jeśli macie receptury, automat może z faktury sprzedaży albo z raportu z produkcji policzyć, ile materiału poszło na wyroby, i przygotować RW. Liczy dokładnie według receptury, więc receptura musi być aktualna. Gdy na hali zużyliście więcej, niż przewiduje receptura, różnicę dalej wpisuje człowiek.</p>
+          <p class="body-2">O tym, co jeszcze da się zautomatyzować w zakładzie, piszemy we wpisie <a href="../../blog/automatyzacja-procesow-produkcyjnych/">Automatyzacja procesów produkcyjnych w MŚP</a>.</p>
+
+          <h2 id="holbox">Jak to działa w praktyce: faktury w Holboksie</h2>
+          <p class="body-2">W Holboksie, który produkuje ekspozytory z tektury, automat od listopada 2025 czyta faktury z maili i wpisuje je do arkusza raportów. Wcześniej zespół spędzał na tym od 30 do 40 godzin miesięcznie. Do magazynu tych danych nie wpisujemy, ale przy PZ pierwsza część drogi wygląda tak samo: mail, odczyt dokumentu i sprawdzenie, czy żadne pole nie jest puste. Dochodzą do tego słownik indeksów, przelicznik jednostek i potwierdzenie magazyniera. <a href="../../realizacje/holbox/">Opis wdrożenia w Holboksie</a>.</p>
+
+          <h2 id="kiedy-nie">Kiedy automatyzacja magazynu się nie opłaca</h2>
+          <p class="body-2">Gdy dostaw macie kilka w tygodniu, a każda ma dwie pozycje, przepisanie zajmuje chwilę. Automat zwracałby się wtedy latami.</p>
+          <p class="body-2">Gdy ten sam towar ma w kartotece kilka indeksów, najpierw trzeba ją uporządkować. Inaczej automat będzie wpisywał ten sam towar pod różnymi indeksami i stany dalej nie będą się zgadzać.</p>
+          <p class="body-2">Gdy większość faktur przyjeżdża na papierze razem z towarem, ktoś musi je zeskanować albo sfotografować. Automat poradzi sobie ze skanem, ale skanu za Was nie zrobi. Sprawdźcie wtedy, czy dostawcy mogą przysyłać faktury mailem.</p>
+          <p class="body-2">Kiedy nie wiecie, czy u Was to się zwróci, zacznijcie od audytu. Jak wygląda i co z niego dostajecie, piszemy we wpisie <a href="../../blog/audyt-procesow-w-firmie/">Audyt procesów przed automatyzacją</a>.</p>
+
+          <h2 id="koszt">Ile kosztuje automatyzacja dokumentów magazynowych</h2>
+          <ul class="art-list body-2">
+            <li><b>Rozmowa</b> trwa pół godziny i nic nie kosztuje. Najpierw Wy mówicie, gdzie Waszym zdaniem ucieka czas, potem my opowiadamy, co moglibyśmy zrobić.</li>
+            <li><b>Audyt</b> kosztuje 2&nbsp;500&nbsp;zł netto. Sprawdzamy, co da się zautomatyzować i czy to się zwróci, a kwotę audytu odliczamy od wdrożenia.</li>
+            <li><b>Wdrożenie</b> kosztuje od 5&nbsp;000&nbsp;zł netto. Dokładną cenę podajemy po audycie, bo zależy od liczby dostawców, od programu magazynowego i od tego, ile wyjątków trzeba obsłużyć. 30 dni na poprawki w cenie.</li>
+            <li><b>Opieka</b> po wdrożeniu kosztuje od 500&nbsp;zł netto miesięcznie i nie musicie jej brać. Za pierwszy miesiąc nie płacicie. Potem miesięczny okres wypowiedzenia.</li>
+          </ul>
+          <p class="body-2">Te same kwoty znajdziecie w <a href="../../#cennik">cenniku na stronie głównej</a>.</p>
+
+          <h2 id="pytania">Częste pytania</h2>
+          <div class="faq">
+            <details open>
+              <summary>
+                <h3>Czy automat sam przyjmie towar na stan?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Nie. Automat przygotowuje PZ, a stan zmienia się dopiero wtedy, gdy magazynier potwierdzi dostawę. Tylko on widzi, co naprawdę przyjechało.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Co, jeśli faktura przychodzi przed towarem?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Automat przygotowuje PZ od razu, a dokument czeka, aż magazynier potwierdzi dostawę. Gdy pierwszy przyjeżdża towar, a dostawca przysyła dokument dostawy mailem, automat przygotowuje PZ z tego dokumentu, a ceny uzupełnia po nadejściu faktury, jeśli Wasz program na to pozwala. Gdy dokument dostawy jest tylko na papierze, PZ wystawia magazynier, a automat porównuje je potem z fakturą.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Czy musimy zmieniać program magazynowy?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Zwykle nie. Automat zapisuje dokumenty w programie, którego już używacie. Gdy programu nie da się z niczym połączyć, robot wpisuje dane w tych samych oknach co pracownik.</div>
+            </details>
+            <details>
+              <summary>
+                <h3>Czy da się to zrobić, gdy magazyn prowadzimy w Excelu?</h3>
+                <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
+              </summary>
+              <div class="answer">Tak. Automat dopisuje wtedy wiersze do arkusza, tak jak w Holboksie dopisuje dane z faktur do arkusza Google.</div>
+            </details>
+          </div>
+
+          <p class="body-2">Ile kosztuje Was ręczne przepisywanie, policzycie w <a href="../../#kalkulator">kalkulatorze na naszej stronie głównej</a>. Jeśli dokumenty magazynowe zabierają komuś u Was kilka godzin w tygodniu, <a href="../../kontakt/">opowiedzcie nam o tym na bezpłatnej rozmowie</a>.</p>
+
+          <p style="border-top: 1px solid var(--line); padding-top: 22px; margin-top: 10px;">
+            <a class="link-more" href="../../blog/">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true"><path d="M14 8H3M7 3.5 2.5 8 7 12.5"></path></svg>
+              Wszystkie wpisy
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy glow-bottom" aria-labelledby="cta-h" data-animated data-cta-deco>
+    <svg class="bg-deco" viewBox="0 0 1440 520" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <path d="M -20,90 H 300 Q 330,90 330,120 V 220" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M 1460,120 H 1180 Q 1150,120 1150,150 V 280" stroke="rgba(255,255,255,0.07)" stroke-width="2" stroke-linejoin="round"></path>
+      <path d="M -20,430 H 220" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <path d="M 1460,400 H 1260" stroke="rgba(255,255,255,0.05)" stroke-width="3"></path>
+      <rect x="326" y="216" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <rect x="1146" y="276" width="8" height="8" rx="2" fill="#2DD4BF" opacity="0.4"></rect>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="2s"></set><animateMotion dur="10s" begin="2s" repeatCount="indefinite" path="M -20,90 H 300 Q 330,90 330,120 V 220"></animateMotion></circle>
+      <circle class="flow-orb" r="3" fill="#5FE9D7" opacity="0"><set attributeName="opacity" to="0.7" begin="6s"></set><animateMotion dur="12s" begin="6s" repeatCount="indefinite" path="M 1460,120 H 1180 Q 1150,120 1150,150 V 280"></animateMotion></circle>
+    </svg>
+    <div class="wrap">
+      <div class="stack sr" style="align-items: center; text-align: center; max-width: 760px; margin-inline: auto;">
+        <h2 id="cta-h">Opowiedzcie nam o jednym procesie.</h2>
+        <p class="lead" style="max-width: 580px;">Odezwiemy się w ciągu 24 godzin. Rozmowa jest bezpłatna i do niczego nie zobowiązuje.</p>
+        <a class="btn btn-primary glow" href="../../kontakt/">Umów bezpłatną konsultację</a>
+        <p class="row small cta-contacts">
+          <a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a>
+          <span class="cta-dot" aria-hidden="true"></span>
+          <a href="tel:+48509843514">+48 509 843 514</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="stack-s">
+          <a class="brand" href="../../">
+            <img src="../../assets/logo.png" alt="" width="24" height="24">
+            <span class="brand-word" style="font-size: 22px;">fluinty.</span>
+          </a>
+          <p style="font-size: 14px; color: #8FB0CC; line-height: 1.6;">Automatyzujemy procesy w polskich MŚP. Jesteśmy z Katowic.</p>
+        </div>
+
+        <div>
+          <h2>Strona</h2>
+          <ul>
+            <li><a href="../../#realizacje">Realizacje</a></li>
+            <li><a href="../../#co-automatyzujemy">Co automatyzujemy</a></li>
+            <li><a href="../../#produkty">Produkty</a></li>
+            <li><a href="../../#cennik">Cennik</a></li>
+            <li><a href="../../#zespol">Zespół</a></li>
+            <li><a href="../../kontakt/">Kontakt</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Firma</h2>
+          <ul>
+            <li><a href="../../blog/">Blog</a></li>
+            <li><a href="https://www.linkedin.com/company/fluinty" target="_blank" rel="noopener">LinkedIn<span class="vh"> (otwiera się w nowej karcie)</span></a></li>
+            <li><a href="../../polityka-prywatnosci/">Polityka prywatności</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Kontakt</h2>
+          <ul>
+            <li><a href="mailto:kontakt@fluinty.pl">kontakt@fluinty.pl</a></li>
+            <li><a href="tel:+48509843514">+48 509 843 514</a></li>
+            <li>Góreckiego 15/60,<br>40-204 Katowice</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Fluinty sp. z o.o. &middot; NIP 9542896747 &middot; KRS 0001201664</span>
+        <span style="font-family: var(--mono); font-size: 12px;">automatyzacja &middot; agenci AI &middot; MŚP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/site.js" defer></script>
+</body>
+
+</html>
