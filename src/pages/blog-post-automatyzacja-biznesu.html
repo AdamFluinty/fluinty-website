@@ -66,7 +66,7 @@
       { "@type": "Question", "name": "Ile trwa wdrożenie automatyzacji?", "acceptedAnswer": { "@type": "Answer", "text": "Audyt zajmuje około dwóch dni. Wdrożenie trwa od trzech do siedmiu tygodni, zależnie od zakresu." } },
       { "@type": "Question", "name": "Czy do automatyzacji trzeba wymienić ERP albo inne systemy?", "acceptedAnswer": { "@type": "Answer", "text": "Nie. Podłączamy automat do skrzynki, ERP, Excela czy CRM, z których już korzystacie. Jeśli system nie ma API, automat klika w nim to samo, co klikałby pracownik." } },
       { "@type": "Question", "name": "Od jakiej skali automatyzacja się opłaca?", "acceptedAnswer": { "@type": "Answer", "text": "Od momentu, w którym ktoś robi ręcznie tę samą czynność dzień w dzień. Liczymy to z Wami przed umową: liczba powtórzeń pomnożona przez czas jednego powtórzenia i przez koszt godziny pracy. Jeśli wynik nie pokrywa kosztu automatu, mówimy to wprost." } },
-      { "@type": "Question", "name": "Czy modele AI uczą się na danych naszej firmy?", "acceptedAnswer": { "@type": "Answer", "text": "Nie dajemy na to zgody. Korzystamy z płatnego API OpenAI i Google, a do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem." } },
+      { "@type": "Question", "name": "Czy modele AI uczą się na danych naszej firmy?", "acceptedAnswer": { "@type": "Answer", "text": "Nie dajemy na to zgody, a do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem." } },
       { "@type": "Question", "name": "A jeśli automat się pomyli?", "acceptedAnswer": { "@type": "Answer", "text": "Automat wpisuje dane do systemu dopiero na końcu. Wcześniej sprawdza komplet danych, a wszystko, czego nie jest pewien, odsyła do człowieka. Każdy wpis ma log z linkiem do źródła, więc łatwo go cofnąć. Przez 30 dni od odbioru poprawki są w cenie." } }
     ]
   }
@@ -271,7 +271,7 @@
           <p class="body-2">Narzędzie wybiera się na końcu, kiedy wiadomo już, co ma robić. Proste połączenia, na przykład gdy zgłoszenia z formularza mają trafiać do arkusza, załatwi gotowa usługa albo moduł, który macie już
             w ERP. Jeśli tak jest, mówimy to wprost.</p>
           <p class="body-2">Automat budowany pod firmę opłaca się wtedy, gdy proces łączy kilka systemów, dane przychodzą
-            w różnych formatach albo system nie ma API. Nasze automaty działają w n8n, na naszym serwerze albo na serwerze klienta, a dokumenty czytają przez modele AI udostępniane przez API OpenAI i Google.</p>
+            w różnych formatach albo system nie ma API. Nasze automaty działają w n8n, na naszym serwerze albo na serwerze klienta, a do czytania dokumentów używamy modeli AI przez firmowe API.</p>
           <p class="body-2">Przy każdym dostawcy dopytajcie o dane. Dokąd trafiają Wasze maile i faktury, czy model
             może się na nich uczyć, kto ma dostęp do systemów i jak ten dostęp odebrać. U nas do modelu trafia tylko fragment dokumentu potrzebny do odczytu, a dostawcom AI nie dajemy zgody na trenowanie modeli na Waszych danych. Dostęp przez konto techniczne odbieracie jednym kliknięciem. Umowę powierzenia podpisujemy przed
             startem.</p>
@@ -347,7 +347,7 @@
                 <h3>Czy modele AI uczą się na danych naszej firmy?</h3>
                 <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
               </summary>
-              <div class="answer">Nie dajemy na to zgody. Korzystamy z płatnego API OpenAI i Google, a do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem.</div>
+              <div class="answer">Nie dajemy na to zgody, a do modelu wysyłamy tylko ten fragment dokumentu, który trzeba odczytać. Automaty działają na naszym serwerze n8n albo na Waszym serwerze, a umowę powierzenia podpisujemy przed startem.</div>
             </details>
             <details>
               <summary>

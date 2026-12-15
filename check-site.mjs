@@ -10,6 +10,8 @@ const PAGES = [...readFileSync('build.mjs', 'utf8').matchAll(/\bout:\s*'([^']+)'
 const BANNED = [/Sistrade/i, /LUXE/, /Tax-Libris/i, /440 tys/i, /7\s*900/, /24\s*900/, /39 zł\s*\/\s*pojazd/i, /potwierdził klient/i, /potwierdzone przez klienta/i, /Kontakt referencyjny/i, /reference contact at the client/i, /ręcznej poprawki/i, /poprawek ręcznych/i, /manual correction/i,
   // za dostawców AI nie obiecujemy, że nie trenują modeli; opisujemy tylko nasze ustawienia albo cytujemy ich warunki
   /nie pozwalają uczyć modeli/i, /Duzi dostawcy nie uczą/i, /do not allow training/i,
+  // nazw dostawców AI nie podajemy przy naszych automatach i przy warunkach dostawców (Adam, 15.12.2026)
+  /API OpenAI i Google/i, /OpenAI and Google APIs/i, /OpenAI pisze/i, /warunków OpenAI/i,
   // audyt przegląda kilka procesów i wskazuje jeden na start
   /audyt jednego procesu/i, /audit of one process/i]
 

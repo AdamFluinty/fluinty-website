@@ -272,7 +272,7 @@
           ile każdy kosztuje i od którego momentu dokładanie kolejnych zabezpieczeń przestaje się opłacać.</p>
         <div class="art-short stack-s" style="max-width: 800px;">
           <p class="eyebrow">W skrócie</p>
-          <p>OpenAI i Google piszą w warunkach, że nie trenują modeli na danych, które firmy wysyłają przez płatne API. Umowa powierzenia obejmuje te dane tak samo jak Waszą skrzynkę w chmurze. Jeśli postawicie model u siebie, dane nigdzie nie wyjdą, ale zapłacicie wielokrotnie więcej, a model zwykle gorzej czyta dokumenty. Większości procesów w MŚP wystarczy API, jeśli do modelu trafia tylko potrzebny fragment dokumentu.</p>
+          <p>Dostawcy AI piszą w warunkach, że nie trenują modeli na danych, które firmy wysyłają przez płatne API. Umowa powierzenia obejmuje te dane tak samo jak Waszą skrzynkę w chmurze. Jeśli postawicie model u siebie, dane nigdzie nie wyjdą, ale zapłacicie wielokrotnie więcej, a model zwykle gorzej czyta dokumenty. Większości procesów w MŚP wystarczy API, jeśli do modelu trafia tylko potrzebny fragment dokumentu.</p>
         </div>
       </div>
 
@@ -301,11 +301,7 @@
             ulepszania modeli, chyba że ktoś to wyłączy w ustawieniach. Jeśli pracownik wkleja tam umowę z klientem,
             obawa jest uzasadniona.</p>
           <p class="body-2">Automaty, które wdrażamy, łączą się z modelami inaczej: przez firmowe API, na podstawie
-            umowy z dostawcą. Tu zasady są odwrotne. OpenAI pisze, że nie używa danych przesłanych przez API do trenowania modeli, chyba że klient sam się na to zgodzi
-            (<a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">zasady danych OpenAI
-            API</a>). Google pisze to samo o płatnym Gemini API, a w Europie stosuje te zasady do
-            każdego użycia API (<a href="https://ai.google.dev/gemini-api/docs/logs-policy" rel="noopener">polityka
-            logów Gemini API</a>). Dostawcy firmowych wersji czatów, takich jak ChatGPT Enterprise czy Copilot dla firm, piszą w warunkach to samo.</p>
+            umowy z dostawcą. Tu zasady są odwrotne. Dostawcy piszą w warunkach, że nie używają danych przesłanych przez API do trenowania modeli, chyba że klient sam się na to zgodzi. To samo piszą o firmowych wersjach czatów.</p>
 
           <h2 id="co-trafia">Co naprawdę trafia do modelu</h2>
           <p class="body-2">Drugie nieporozumienie dotyczy ilości. Wdrożony automat nie wysyła do modelu całej skrzynki ani całego dysku. Wysyła fragment, z którego trzeba coś odczytać: treść jednego maila z zamówieniem, jedną
@@ -370,13 +366,10 @@
             dokumenty.</p>
 
           <h3 id="w-api">1. Model przez płatne API dostawcy</h3>
-          <p class="body-2">Ten wariant stosuje się najczęściej, także u nas. Fragment dokumentu idzie do modelu przez API, a wynik wraca. Dostawca nie uczy na tych danych modeli, ale przechowuje je przez ograniczony czas, żeby
-            wykrywać nadużycia: OpenAI zwykle do 30 dni, Google przy Gemini API do 55 dni. Wybrane firmy mogą poprosić OpenAI, żeby w ogóle nie przechowywało ich danych. Dane mogą być przetwarzane w USA. Taki transfer
-            jest zgodny z RODO dzięki unijno-amerykańskim ramom ochrony danych, a kto chce, może u OpenAI wybrać przetwarzanie w Europie. Wymaga to akceptacji OpenAI i kosztuje 10% więcej.</p>
+          <p class="body-2">Ten wariant stosuje się najczęściej, także u nas. Fragment dokumentu idzie do modelu przez API, a wynik wraca. Według warunków dostawca nie uczy na tych danych modeli, ale przechowuje je przez ograniczony czas, żeby wykrywać nadużycia, zwykle od 30 do 55 dni. Wybrane firmy mogą poprosić dostawcę, żeby w ogóle nie przechowywał ich danych. Dane mogą być przetwarzane w USA. Taki transfer jest zgodny z RODO dzięki unijno-amerykańskim ramom ochrony danych, a u części dostawców można za dopłatą wybrać przetwarzanie w Europie.</p>
 
           <h3 id="w-chmura">2. Model w chmurze w UE, na umowie firmowej</h3>
-          <p class="body-2">To te same modele, uruchomione w regionie europejskim przez Microsoft Azure, Amazon Web Services albo Google Cloud, na przykład we Frankfurcie. Wariant działa na umowie firmowej z dostawcą chmury. Jest umowa powierzenia, a dostawca pisze w warunkach, że nie trenuje modeli na Waszych danych. Wybierają go firmy, które i tak mają już podpisane
-            umowy z Microsoftem albo Amazonem i chcą mieć wszystko w jednym miejscu.</p>
+          <p class="body-2">To te same modele, uruchomione w europejskim regionie dużego dostawcy chmury, na przykład we Frankfurcie. Wariant działa na umowie firmowej z dostawcą chmury. Jest umowa powierzenia, a dostawca pisze w warunkach, że nie trenuje modeli na Waszych danych. Wybierają go firmy, które i tak mają już umowę z dostawcą chmury i chcą mieć wszystko w jednym miejscu.</p>
 
           <h3 id="w-hybryda">3. Wariant hybrydowy: maskowanie danych przed wysłaniem</h3>
           <p class="body-2">Zanim tekst trafi do modelu, mały model działający na naszym serwerze wyszukuje w nim
@@ -386,7 +379,7 @@
             karnej liczące 878 stron. W bazie fragmentów i w pytaniach do modelu zamieniamy PESEL-e, adresy i telefony na znaczniki. Model widzi treść akt, ale nie widzi, kogo dotyczą.</p>
 
           <h3 id="w-serwer">4. Model otwarty na wynajętym serwerze w UE</h3>
-          <p class="body-2">Model otwarty, na przykład Llama, Mistral albo polski Bielik, działa na serwerze z kartą graficzną wynajętym tylko dla Was. Dane nie przechodzą przez żadnego dostawcę AI. Przechodzą
+          <p class="body-2">Model otwarty działa na serwerze z kartą graficzną wynajętym tylko dla Was. Dane nie przechodzą przez żadnego dostawcę AI. Przechodzą
             za to przez dostawcę serwera, więc umowa powierzenia z nim też jest potrzebna. Nie kupujecie sprzętu,
             ale płacicie co miesiąc za serwer, który pracuje także wtedy, gdy nie ma żadnych dokumentów do
             odczytania.</p>
@@ -457,7 +450,7 @@
             i faktury od lat leżą na serwerach tych firm, na podstawie ich umowy powierzenia. Nikt się tym nie
             martwi, bo to sprawdzona usługa z rozsądną umową.</p>
           <blockquote class="art-quote">Skrzynka z całą korespondencją leży w chmurze. Do modelu nasz automat wysyła jeden mail.</blockquote>
-          <p class="body-2">Automat, który czyta faktury przez Gemini, wysyła jeden dokument do tej samej firmy, która już przechowuje Waszą skrzynkę, i to na podobnych zasadach. Ryzyko rośnie niewiele, a często prawie wcale.
+          <p class="body-2">Jeśli automat czyta faktury modelem tej samej firmy, która przechowuje Waszą skrzynkę, wysyła jej jeden dokument, i to na podobnych zasadach. Ryzyko rośnie niewiele, a często prawie wcale.
             Warto o tym pomyśleć, zanim wydacie kilkadziesiąt tysięcy złotych na serwer, który ma chronić jeden
             fragment z tej skrzynki.</p>
           <p class="body-2">Większe ryzyko zwykle siedzi gdzie indziej. Pracownik wkleja umowę do prywatnego czatu,
@@ -495,7 +488,7 @@
                 <h3>Czy ChatGPT uczy się na danych mojej firmy?</h3>
                 <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
               </summary>
-              <div class="answer">Według warunków OpenAI przez API i w firmowych wersjach, takich jak ChatGPT Enterprise, domyślnie nie.
+              <div class="answer">Według warunków dostawcy przez API i w firmowych wersjach domyślnie nie.
                 W prywatnych i darmowych kontach rozmowy mogą służyć do ulepszania modeli, chyba że wyłączycie to
                 w ustawieniach.</div>
             </details>
@@ -505,8 +498,7 @@
                 <svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color: var(--teal-text);"><path d="M3 6l5 5 5-5"></path></svg>
               </summary>
               <div class="answer">Tak, jeśli dostawca działa jako podmiot przetwarzający na podstawie umowy
-                powierzenia, a transfer poza Europę ma podstawę prawną. Przy płatnym API OpenAI, Google, Microsoftu
-                czy Amazona te umowy są standardem.</div>
+                powierzenia, a transfer poza Europę ma podstawę prawną. Przy płatnym API dużych dostawców te umowy są standardem.</div>
             </details>
             <details>
               <summary>
